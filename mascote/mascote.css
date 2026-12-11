@@ -1,0 +1,75 @@
+/* =========================================================
+   Mascote interativo – Rei da Pizza
+   ========================================================= */
+
+.mascote {
+  position: fixed;
+  bottom: 10px;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;           /* cliques atravessam o mascote */
+  height: 120px;                  /* desktop */
+  aspect-ratio: 216 / 300;        /* proporção dos arquivos recortados */
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Camada que espelha o mascote (scaleX(-1) quando anda para a esquerda) */
+.mascote__flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.15s ease-out;
+}
+.mascote--esquerda .mascote__flip {
+  transform: scaleX(-1);
+}
+
+/* Os dois vídeos (ou imagens) ficam empilhados; só um aparece por vez.
+   Trocar visibilidade evita o "piscar" que acontece ao trocar o src. */
+.mascote__midia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  background: transparent;
+}
+.mascote__pulo {
+  visibility: hidden;
+}
+.mascote--pulando .mascote__andar {
+  visibility: hidden;
+}
+.mascote--pulando .mascote__pulo {
+  visibility: visible;
+}
+
+/* Animação CSS de reserva: usada só se o vídeo de pulo não carregar */
+.mascote--pulo-css .mascote__flip {
+  animation: mascote-pulo-css 1.5s ease-in-out;
+}
+@keyframes mascote-pulo-css {
+  0%   { transform: translateY(0) scale(1) rotate(0); }
+  15%  { transform: translateY(4px) scale(1.08, 0.9); }        /* agacha */
+  40%  { transform: translateY(-45px) scale(1.05) rotate(-12deg); }
+  60%  { transform: translateY(-45px) scale(1.05) rotate(12deg); }
+  85%  { transform: translateY(2px) scale(1.06, 0.94); }       /* aterrissa */
+  100% { transform: translateY(0) scale(1) rotate(0); }
+}
+
+/* Celular */
+@media (max-width: 768px) {
+  .mascote {
+    height: 80px;
+    bottom: 6px;
+  }
+}
+
+/* Quem desativou animações no sistema não vê o mascote andando */
+@media (prefers-reduced-motion: reduce) {
+  .mascote--pulo-css .mascote__flip {
+    animation: none;
+  }
+}
