@@ -12,7 +12,13 @@
     velocidadeCelular: 35,
     duracaoPulo: 1500,              // ms
     margem: 8,                      // distância mínima das bordas (px)
-    seletorBotoes: '.btn-pedido, .btn-whatsapp'
+
+    // Botões que fazem o mascote pular
+    seletorBotoes: '.btn-pedido, .btn-whatsapp, .js-wa, .cta-order',
+
+    // Links que esperam o pulo terminar antes de abrir
+    seletorAtrasarLink: '.btn-pedido, .cta-order',
+    atrasoLink: 1500                // ms (igual à duração do pulo)
   };
 
   // iPhone/iPad (qualquer navegador) e Safari no Mac não exibem
@@ -144,9 +150,42 @@
     pausado = false;
   }
 
+  // Abre o link depois do pulo. Se o navegador bloquear a nova aba,
+  // abre na mesma aba para o cliente não ficar sem o pedido.
+  function abrirLink(link) {
+    var url = link.href;
+    if (link.target === '_blank') {
+      var aba = window.open(url, '_blank');
+      if (aba) { try { aba.opener = null; } catch (err) {} return; }
+    }
+    window.location.href = url;
+  }
+
   // Delegação: funciona também para botões criados depois do carregamento
   document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest(CONFIG.seletorBotoes)) pular();
+    if (!e.target.closest) return;
+    var botao = e.target.closest(CONFIG.seletorBotoes);
+    if (!botao) return;
+
+    var link = e.target.closest(CONFIG.seletorAtrasarLink);
+    // Ctrl/Cmd/Shift + clique e botão do meio seguem o comportamento normal
+    var cliqueComum = e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+
+    if (link && link.href && cliqueComum) {
+      e.preventDefault();
+      if (link.getAttribute('data-mascote-aguardando')) return; // evita clique duplo
+      link.setAttribute('data-mascote-aguardando', '1');
+      link.style.cursor = 'progress';
+      pular();
+      setTimeout(function () {
+        link.removeAttribute('data-mascote-aguardando');
+        link.style.cursor = '';
+        abrirLink(link);
+      }, CONFIG.atrasoLink);
+      return;
+    }
+
+    pular();
   }, true);
 
   // Mantém o mascote dentro da tela ao girar o celular / redimensionar
