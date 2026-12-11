@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<link rel="stylesheet" href="mascote/mascote.css">  
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -212,7 +211,7 @@ details p{padding:0 22px 20px;color:var(--muted)}
 .map iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
 .final .cta-note{color:#FFE2B8}
 
-footer{background:var(--ink);color:#CDB9A8;padding:28px 0 110px;font-size:14px;text-align:center}
+footer{background:var(--ink);color:#CDB9A8;padding:28px 0 160px;font-size:14px;text-align:center}
 footer a{color:#fff}
 
 /* Botão flutuante */
@@ -228,7 +227,8 @@ footer a{color:#fff}
 @media (max-width:480px){.cta-pair .cta{width:100%}}
 
 /* Botão voltar ao topo */
-.totop{position:fixed;left:16px;bottom:16px;z-index:50;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--ink);color:var(--yellow-soft);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .3s,transform .3s}
+/* Fica no lado direito, empilhado acima do botão "Pedir no WhatsApp" */
+.totop{position:fixed;right:16px;bottom:86px;z-index:50;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--ink);color:var(--yellow-soft);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .3s,transform .3s}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{background:var(--red-dark)}
 .totop:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
@@ -250,7 +250,7 @@ footer a{color:#fff}
   .float span{display:inline}
 }
 @media (min-width:1000px){.grid4{grid-template-columns:repeat(4,1fr)}.menu-grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:420px){.float span{display:none}.float{padding:15px}}
+@media (max-width:420px){.float span{display:none}.float{padding:15px}.totop{right:19px;bottom:88px}}
 </style>
 </head>
 <body>
@@ -598,6 +598,5 @@ footer a{color:#fff}
   });
 })();
 </script>
-<script src="mascote/mascote.js" defer></script>  
 </body>
 </html>
