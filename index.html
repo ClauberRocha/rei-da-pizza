@@ -19,9 +19,21 @@
 <meta property="og:description" content="Massa de longa fermentação e borda recheada grátis. Chama no WhatsApp e peça a sua.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1200&h=630">
 
-<link rel="preconnect" href="https://images.unsplash.com">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1920" media="(min-width:1000px)">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1000" media="(max-width:999px)">
+<!-- Foto do topo hospedada no próprio site (pasta img/). Se o arquivo faltar, usa a cópia do Unsplash. -->
+<link rel="preload" as="image" href="img/topo-pizza-1920.jpg" media="(min-width:1000px)">
+<link rel="preload" as="image" href="img/topo-pizza-1000.jpg" media="(max-width:999px)">
+<script>
+(function(){
+  var big=window.matchMedia('(min-width:1000px)').matches;
+  var t=new Image();
+  t.onerror=function(){
+    var r=document.documentElement.style;
+    r.setProperty('--pz-sm','url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1000")');
+    r.setProperty('--pz-lg','url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1920")');
+  };
+  t.src=big?'img/topo-pizza-1920.jpg':'img/topo-pizza-1000.jpg';
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -117,8 +129,8 @@ section[id]{scroll-margin-top:16px}
 /* Foto de fundo com efeito "fatia se levantando" ao rolar a página.
    A caixa .hero-pizza mantém a proporção da foto (5:4), assim o recorte da fatia
    (clip-path, em % da foto) fica sempre no lugar certo. Espelhada para a pizza ficar à direita. */
-.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;container-type:size;--pz:url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1000");--p:0}
-@media (min-width:1000px){.hero-bg{--pz:url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1920")}}
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;container-type:size;--pz:var(--pz-sm,url("img/topo-pizza-1000.jpg"));--p:0}
+@media (min-width:1000px){.hero-bg{--pz:var(--pz-lg,url("img/topo-pizza-1920.jpg"))}}
 .hero-pizza{position:absolute;left:50%;top:50%;width:max(100cqw,125cqh);aspect-ratio:5/4;transform:translate(-50%,-50%) scaleX(-1)}
 .hero-pizza>div{position:absolute;inset:0}
 .pz-base,.pz-slice{background:var(--pz) 0 0/100% 100% no-repeat}
@@ -128,6 +140,51 @@ section[id]{scroll-margin-top:16px}
 .pz-lift{transform-origin:31% 26.5%;
   transform:translate(calc(var(--p)*-3%),calc(var(--p)*-13%)) rotate(calc(var(--p)*7deg)) scale(calc(1 + var(--p)*.1));
   filter:drop-shadow(0 calc(var(--p)*34px) calc(var(--p)*26px) rgba(0,0,0,.7));will-change:transform}
+
+/* ===== Efeitos na pizza do topo =====
+   1) Entrada: a pizza surge do escuro e desfocada, com zoom.
+   2) Movimento contínuo: aproxima e gira devagar (efeito "câmera").
+   3) Acompanha o mouse no computador.
+   4) Camada .hero-fx (acima do escurecimento): fumaça, brilho do forno e reflexo de luz.
+   Usa as propriedades scale/rotate/translate para não brigar com o transform existente. */
+.hero .wrap{position:relative;z-index:2}
+.hero-pizza{scale:1.06;translate:calc(var(--mx,0)*-30px) calc(var(--my,0)*-22px);
+  transition:translate .9s cubic-bezier(.2,.7,.2,1);
+  animation:pz-in 1.8s cubic-bezier(.2,.7,.2,1) both,pz-breathe 12s ease-in-out 1.8s infinite alternate}
+@keyframes pz-in{from{opacity:0;scale:1.35;rotate:6deg;filter:blur(14px) brightness(.3)}to{opacity:1;scale:1.06;rotate:0deg;filter:none}}
+@keyframes pz-breathe{from{scale:1.06;rotate:0deg}to{scale:1.17;rotate:-3deg}}
+
+.hero-fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+/* Brilho quente, como a luz do forno, pulsando sobre a pizza */
+.fx-glow{position:absolute;inset:0;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 45% 55% at 72% 52%,rgba(255,150,50,.38),rgba(255,120,30,0) 70%);
+  animation:fx-glow 3.5s ease-in-out infinite alternate}
+@keyframes fx-glow{from{opacity:.35}to{opacity:1}}
+/* Reflexo de luz que passa pela pizza de tempos em tempos */
+.fx-shine{position:absolute;inset:0;mix-blend-mode:screen;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,235,190,.32) 50%,transparent 58%) no-repeat;
+  background-size:250% 100%;background-position:150% 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 60%);mask-image:linear-gradient(90deg,transparent 35%,#000 60%);
+  animation:fx-shine 7s ease-in-out 2s infinite}
+@keyframes fx-shine{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
+/* Fumaça saindo da pizza quente */
+.fx-steam{position:absolute;left:50%;top:14%;width:42%;height:62%;opacity:calc(1 - var(--p,0)*1.5)}
+.fx-steam span{position:absolute;bottom:0;width:20%;height:85%;border-radius:50%;
+  background:radial-gradient(ellipse 50% 50% at center,rgba(255,255,255,.5),rgba(255,255,255,0) 70%);
+  filter:blur(22px);opacity:0;animation:fx-steam 8s ease-in infinite}
+.fx-steam span:nth-child(1){left:2%;animation-delay:0s}
+.fx-steam span:nth-child(2){left:22%;animation-delay:1.4s}
+.fx-steam span:nth-child(3){left:42%;animation-delay:2.8s}
+.fx-steam span:nth-child(4){left:62%;animation-delay:4.2s}
+.fx-steam span:nth-child(5){left:32%;animation-delay:5.6s}
+@keyframes fx-steam{0%{opacity:0;transform:translate(0,30%) scale(.6,.5)}20%{opacity:.75}50%{transform:translate(18%,-30%) scale(1,1.1)}75%{opacity:.4}100%{opacity:0;transform:translate(-15%,-95%) scale(1.6,1.5)}}
+@media (max-width:759px){
+  .fx-steam{left:12%;width:76%;top:30%;height:55%}
+  .fx-steam span{background:radial-gradient(ellipse 50% 50% at center,rgba(255,255,255,.4),rgba(255,255,255,0) 70%)}
+  .fx-shine{-webkit-mask-image:none;mask-image:none}
+  .fx-glow{background:radial-gradient(ellipse 70% 45% at 50% 60%,rgba(255,150,50,.25),rgba(255,120,30,0) 70%)}
+}
+@media (prefers-reduced-motion:reduce){.hero-pizza{animation:none}.hero-fx{display:none}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,8,5,.92) 0%,rgba(20,8,5,.78) 45%,rgba(20,8,5,.35) 100%),linear-gradient(180deg,rgba(20,8,5,.55) 0%,rgba(20,8,5,0) 30%)}
 @media (max-width:759px){.hero::after{background:linear-gradient(180deg,rgba(20,8,5,.80) 0%,rgba(20,8,5,.72) 100%)}}
 .hero .wrap{display:grid;gap:28px}
@@ -285,6 +342,27 @@ footer a{color:#fff}
 @media (max-width:420px){.float span{display:none}.float{padding:15px}.totop{right:19px;bottom:88px}}
 </style>
 <link rel="stylesheet" href="mascote/mascote.css">
+<!-- ===== MEDIÇÃO DE VISITAS E CLIQUES =====
+     Preencha os códigos abaixo para ligar. Vazio = nada é carregado.
+     ga4: ID do Google Analytics 4 (formato G-XXXXXXXXXX), em analytics.google.com
+     clarity: ID do projeto Microsoft Clarity (ex.: abcd1234ef), em clarity.microsoft.com -->
+<script>
+window.REI_MEDICAO={ga4:'', clarity:''};
+(function(c){
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  if(c.ga4){
+    var g=document.createElement('script');g.async=true;
+    g.src='https://www.googletagmanager.com/gtag/js?id='+c.ga4;document.head.appendChild(g);
+    gtag('js',new Date());gtag('config',c.ga4);
+  }
+  if(c.clarity){
+    (function(w,d,t,i){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};
+      var s=d.createElement(t);s.async=1;s.src='https://www.clarity.ms/tag/'+i;
+      var y=d.getElementsByTagName(t)[0];y.parentNode.insertBefore(s,y);})(window,document,'script',c.clarity);
+  }
+})(window.REI_MEDICAO);
+</script>
 </head>
 <body>
 
@@ -325,6 +403,11 @@ footer a{color:#fff}
       <div class="pz-hole"></div>
       <div class="pz-lift"><div class="pz-slice"></div></div>
     </div>
+  </div>
+  <div class="hero-fx" aria-hidden="true">
+    <div class="fx-glow"></div>
+    <div class="fx-shine"></div>
+    <div class="fx-steam"><span></span><span></span><span></span><span></span><span></span></div>
   </div>
   <div class="wrap">
     <div>
@@ -653,9 +736,21 @@ footer a{color:#fff}
       var h=hero.offsetHeight||1;
       var p=Math.min(1,Math.max(0,window.scrollY/(h*0.55)));
       heroBg.style.setProperty('--p',p.toFixed(3));
+      hero.style.setProperty('--p',p.toFixed(3));
     };
     window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(lift);}},{passive:true});
     lift();
+
+    // Pizza acompanha levemente o mouse (só em computador)
+    var pz=document.querySelector('.hero-pizza');
+    if(pz && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+      hero.addEventListener('pointermove',function(e){
+        var r=hero.getBoundingClientRect();
+        pz.style.setProperty('--mx',((e.clientX-r.left)/r.width*2-1).toFixed(3));
+        pz.style.setProperty('--my',((e.clientY-r.top)/r.height*2-1).toFixed(3));
+      });
+      hero.addEventListener('pointerleave',function(){pz.style.setProperty('--mx',0);pz.style.setProperty('--my',0);});
+    }
   }
   t.addEventListener('click',function(){
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -663,6 +758,27 @@ footer a{color:#fff}
     document.querySelector('.brand').focus({preventScroll:true});
   });
 })();
+</script>
+<script>
+// Registra cada clique de pedido: canal (whatsapp, yooga, mapa, instagram, telefone) e onde o botão fica na página
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
+  var h=a.href, canal=
+    /wa\.me|whatsapp/.test(h)?'whatsapp':
+    /yooga/.test(h)?'yooga':
+    /google\.[^/]+\/maps/.test(h)?'mapa':
+    /instagram/.test(h)?'instagram':
+    /^tel:/.test(h)?'telefone':null;
+  if(!canal) return;
+  var local=a.id==='float'?'botao-flutuante':
+    (a.closest('nav')?'menu':'')||
+    ((a.closest('section[id],div.offer,footer,section.hero')||{}).id||'')||
+    (a.closest('.offer')?'faixa-oferta':a.closest('.hero')?'topo':a.closest('footer')?'rodape':'outro');
+  var dados={canal:canal,local:local,texto:(a.textContent||'').trim().slice(0,40)};
+  window.dataLayer.push({event:'clique_pedido',canal:canal,local:local});
+  if(window.REI_MEDICAO.ga4) gtag('event','clique_'+canal,{local:local,texto:dados.texto,transport_type:'beacon'});
+  if(window.clarity){clarity('event','clique_'+canal);clarity('set','local_clique',local);}
+},true);
 </script>
 <script src="mascote/mascote.js" defer></script>
 </body>
