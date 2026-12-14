@@ -95,11 +95,22 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between}
 .brand,.status{white-space:nowrap}
 header.top .wrap{gap:10px}
 @media (max-width:420px){.brand{font-size:19px;gap:10px}.brand .logo{width:84px;height:84px}.status{font-size:12px;padding:6px 10px}}
+/* Menu de navegação */
+.menu{margin-top:10px}
+.menu ul{list-style:none;display:flex;gap:4px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 0}
+.menu ul::-webkit-scrollbar{display:none}
+.menu a{display:block;white-space:nowrap;color:#fff;text-decoration:none;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 0;text-shadow:0 1px 3px rgba(0,0,0,.35);transition:color .2s}
+.menu a:hover,.menu a:focus-visible,.menu a.menu-order{color:var(--yellow);outline:none}
+.menu a.menu-order:hover{color:var(--yellow-soft)}
+.menu li{display:flex;align-items:center}
+.menu li+li::before{content:"|";color:rgba(255,255,255,.35);font-weight:300;margin-right:14px}
+@media (min-width:760px){.menu ul{justify-content:safe center}.menu a{font-size:13px;letter-spacing:.04em}}
+section[id]{scroll-margin-top:16px}
 .status{font-size:13px;font-weight:700;background:rgba(0,0,0,.28);color:#fff;padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:7px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block}
 .status.open i{background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
 
-.hero{position:relative;background:radial-gradient(120% 90% at 80% 10%,#D62A1F 0%,var(--red) 45%,var(--red-dark) 100%);color:#fff;padding:136px 0 0;overflow:hidden}
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 10%,#D62A1F 0%,var(--red) 45%,var(--red-dark) 100%);color:#fff;padding:196px 0 0;overflow:hidden}
 .hero .wrap{display:grid;gap:28px}
 .hero h1{font-size:clamp(40px,11vw,72px);font-weight:900}
 .hero h1 em{font-style:normal;color:var(--yellow-soft)}
@@ -134,6 +145,11 @@ header.top .wrap{gap:10px}
 .story .wrap{display:grid;gap:30px;align-items:center}
 .story p{font-size:18px;margin-bottom:14px}
 .story .sign{font-family:var(--serif);font-size:22px;color:var(--red)}
+.promise{list-style:none;display:grid;gap:10px;margin:22px 0 20px}
+.promise li{position:relative;padding:12px 14px 12px 46px;background:#fff;border-radius:14px;font-size:16px;color:var(--muted);box-shadow:0 6px 18px rgba(126,15,18,.06)}
+.promise li::before{content:"✓";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+.promise b{color:var(--ink)}
+.story-cta{justify-content:flex-start;margin-top:26px}
 .story figure{border-radius:var(--r);overflow:hidden;background:var(--red);aspect-ratio:4/5;position:relative}
 .story figure img{width:100%;height:100%;object-fit:cover}
 .story figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:6px 10px;border-radius:10px}
@@ -236,7 +252,7 @@ footer a{color:#fff}
 
 @media (min-width:760px){
   section{padding:100px 0}
-  .hero{padding-top:176px}
+  .hero{padding-top:236px}
   .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center;padding-bottom:70px}
   .hero-media{margin:0;border-radius:28px}
   .hero-media img.photo{border-radius:28px}
@@ -269,6 +285,17 @@ footer a{color:#fff}
     </a>
     <span class="status" id="status"><i></i><span>Ter a dom · 18h às 22h20</span></span>
   </div>
+  <nav class="menu wrap" aria-label="Menu principal">
+    <ul>
+      <li><a href="#diferenciais">Por que pedir aqui</a></li>
+      <li><a href="#historia">Sobre nós</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a class="menu-order" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener">Fazer Pedido</a></li>
+      <li><a href="#como-funciona">Simples assim</a></li>
+      <li><a href="#avaliacoes">Quem pediu, aprovou</a></li>
+      <li><a href="#duvidas">Dúvidas frequentes</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main id="topo">
@@ -340,22 +367,29 @@ footer a{color:#fff}
   </div>
 </section>
 
-<!-- 4. HISTÓRIA -->
+<!-- 4. SOBRE NÓS -->
 <section class="story" id="historia">
   <div class="wrap">
     <div>
-      <span class="kicker">Nossa casa</span>
-      <h2>Feita no João de Deus, com trabalho duro e Deus no comando</h2>
-      <p>O Rei da Pizza nasceu aqui no bairro, de gente que acredita em trabalho duro. Há anos a gente leva pizza quentinha pras famílias de São Luís.</p>
-      <p>A receita é simples: massa que descansa o tempo certo, ingrediente escolhido e forno quente. Pizza pra reunir quem você ama no domingo ou pra salvar o jantar no meio da semana.</p>
+      <span class="kicker">Sobre nós</span>
+      <h2>A pizzaria do bairro que faz a sua pizza como faria pra própria família</h2>
+      <p>O Rei da Pizza nasceu no João de Deus, de gente que acredita em trabalho duro e em Deus no comando. Não somos uma rede nem uma cozinha industrial. Somos a pizzaria do bairro, e cada pedido é feito com esse cuidado.</p>
+      <p>Aqui a massa não vem pronta de pacote. Ela descansa horas em longa fermentação, só é aberta quando o seu pedido chega e vai direto pro forno quente. Por isso fica leve, crocante e não pesa no estômago. E toda pizza já sai com borda de requeijão, sem cobrar nada a mais.</p>
+      <p>Pra reunir a família no domingo, comemorar com os amigos ou salvar o jantar no meio da semana: a gente quer que você abra a caixa e sinta que valeu cada fatia.</p>
+      <ul class="promise">
+        <li><b>Massa de longa fermentação</b>, aberta na hora do seu pedido</li>
+        <li><b>Borda recheada grátis</b> em todas as pizzas</li>
+        <li><b>Nota 4,4 no Google</b>, com 34 avaliações de clientes</li>
+      </ul>
       <p class="sign">Rei da Pizza… sempre com você.</p>
-      <div class="block-cta" style="text-align:left">
+      <div class="block-cta cta-pair story-cta">
+        <a class="cta cta-order" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Escolher minha pizza</a>
         <a class="cta js-wa" href="https://wa.me/5598991325244" data-msg="Olá, Rei da Pizza! Vim pelo site e quero fazer um pedido."><svg><use href="#wa"/></svg> Pedir no WhatsApp</a>
       </div>
+      <p class="cta-note">Pelo site você vê o cardápio completo e monta seu pedido com calma.</p>
     </div>
     <figure>
-      <!-- Foto real da cozinha, do forno ou da equipe -->
-      <img src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?fit=crop&crop=left&auto=format&q=72&w=800&h=1000" srcset="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?fit=crop&crop=left&auto=format&q=72&w=500&h=625 500w, https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?fit=crop&crop=left&auto=format&q=72&w=800&h=1000 800w, https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?fit=crop&crop=left&auto=format&q=72&w=1200&h=1500 1200w" sizes="(min-width:760px) 440px, 100vw" alt="Fatia de pizza sendo puxada, com o queijo derretido esticando" loading="lazy" width="800" height="1000">
+      <img src="img/sobre-nos.jpg" alt="Fatia de pizza com muçarela, azeitona preta e manjericão sendo servida" loading="lazy" width="800" height="1000">
       <figcaption>Imagem ilustrativa</figcaption>
     </figure>
   </div>
