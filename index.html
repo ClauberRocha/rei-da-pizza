@@ -107,17 +107,29 @@ header.top .wrap{gap:10px}
 .menu li{display:flex;align-items:center}
 .menu li+li::before{content:"|";color:rgba(255,255,255,.35);font-weight:300;margin-right:14px}
 @media (min-width:760px){.menu ul{justify-content:safe center}.menu a{font-size:13px;letter-spacing:.04em}}
+@media (min-width:1000px){.menu.wrap{max-width:1200px}}
 section[id]{scroll-margin-top:16px}
 .status{font-size:13px;font-weight:700;background:rgba(0,0,0,.28);color:#fff;padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:7px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block}
 .status.open i{background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
 
 .hero{position:relative;isolation:isolate;background:#1A0D08;color:#fff;padding:196px 0 64px;overflow:hidden}
-/* Foto de fundo (espelhada para a pizza ficar à direita) e escurecimento para leitura do texto */
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1000") center/cover no-repeat;transform:scaleX(-1)}
+/* Foto de fundo com efeito "fatia se levantando" ao rolar a página.
+   A caixa .hero-pizza mantém a proporção da foto (5:4), assim o recorte da fatia
+   (clip-path, em % da foto) fica sempre no lugar certo. Espelhada para a pizza ficar à direita. */
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden;container-type:size;--pz:url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1000");--p:0}
+@media (min-width:1000px){.hero-bg{--pz:url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1920")}}
+.hero-pizza{position:absolute;left:50%;top:50%;width:max(100cqw,125cqh);aspect-ratio:5/4;transform:translate(-50%,-50%) scaleX(-1)}
+.hero-pizza>div{position:absolute;inset:0}
+.pz-base,.pz-slice{background:var(--pz) 0 0/100% 100% no-repeat}
+.pz-hole,.pz-slice{clip-path:polygon(31% 26.5%,31.9% 76.3%,41.2% 73.8%,52.5% 67.6%,60% 62.6%,65% 56.8%)}
+.pz-hole{background:radial-gradient(circle at 45% 60%,#3B2416,#1E110A 70%);opacity:min(1,calc(var(--p)*3))}
+.pz-slice{position:absolute;inset:0}
+.pz-lift{transform-origin:31% 26.5%;
+  transform:translate(calc(var(--p)*-3%),calc(var(--p)*-13%)) rotate(calc(var(--p)*7deg)) scale(calc(1 + var(--p)*.1));
+  filter:drop-shadow(0 calc(var(--p)*34px) calc(var(--p)*26px) rgba(0,0,0,.7));will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,8,5,.92) 0%,rgba(20,8,5,.78) 45%,rgba(20,8,5,.35) 100%),linear-gradient(180deg,rgba(20,8,5,.55) 0%,rgba(20,8,5,0) 30%)}
 @media (max-width:759px){.hero::after{background:linear-gradient(180deg,rgba(20,8,5,.80) 0%,rgba(20,8,5,.72) 100%)}}
-@media (min-width:1000px){.hero::before{background-image:url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1920")}}
 .hero .wrap{display:grid;gap:28px}
 .hero .wrap>div{max-width:620px}
 .hero h1{font-size:clamp(40px,11vw,72px);font-weight:900}
@@ -289,6 +301,7 @@ footer a{color:#fff}
   </div>
   <nav class="menu wrap" aria-label="Menu principal">
     <ul>
+      <li><a href="#topo">Home</a></li>
       <li><a href="#diferenciais">Por que pedir aqui</a></li>
       <li><a href="#historia">Sobre nós</a></li>
       <li><a href="#cardapio">Cardápio</a></li>
@@ -304,6 +317,13 @@ footer a{color:#fff}
 
 <!-- 1. TOPO -->
 <section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-pizza">
+      <div class="pz-base"></div>
+      <div class="pz-hole"></div>
+      <div class="pz-lift"><div class="pz-slice"></div></div>
+    </div>
+  </div>
   <div class="wrap">
     <div>
       <h1>Pizza <em>aberta na hora</em>, com borda recheada grátis.</h1>
@@ -622,6 +642,20 @@ footer a{color:#fff}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(e){var past=!e[0].isIntersecting;f.classList.toggle('show',past);t.classList.toggle('show',past);}).observe(hero);
   } else { f.classList.add('show'); t.classList.add('show'); }
+
+  // Fatia da pizza se levanta conforme a página rola
+  var heroBg=document.querySelector('.hero-bg');
+  if(heroBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var tick=false;
+    var lift=function(){
+      tick=false;
+      var h=hero.offsetHeight||1;
+      var p=Math.min(1,Math.max(0,window.scrollY/(h*0.55)));
+      heroBg.style.setProperty('--p',p.toFixed(3));
+    };
+    window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(lift);}},{passive:true});
+    lift();
+  }
   t.addEventListener('click',function(){
     var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
