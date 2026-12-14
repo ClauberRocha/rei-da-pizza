@@ -17,9 +17,11 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Rei da Pizza | Pizza aberta na hora no João de Deus">
 <meta property="og:description" content="Massa de longa fermentação e borda recheada grátis. Chama no WhatsApp e peça a sua.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1700760934249-93efbb574d23?fit=crop&crop=entropy&auto=format&q=72&w=1200&h=630">
+<meta property="og:image" content="https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1200&h=630">
 
 <link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1920" media="(min-width:1000px)">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1000" media="(max-width:999px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
@@ -34,7 +36,7 @@
   "telephone": "+55 98 99132-5244",
   "priceRange": "R$",
   "menu": "https://delivery.yooga.app/rei-da-pizza",
-  "image": "https://images.unsplash.com/photo-1700760934249-93efbb574d23?fit=crop&crop=entropy&auto=format&q=72&w=1200&h=1200",
+  "image": "https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1200&h=1200",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Av. Tales Neto, 36",
@@ -110,8 +112,14 @@ section[id]{scroll-margin-top:16px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:inline-block}
 .status.open i{background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
 
-.hero{position:relative;background:radial-gradient(120% 90% at 80% 10%,#D62A1F 0%,var(--red) 45%,var(--red-dark) 100%);color:#fff;padding:196px 0 0;overflow:hidden}
+.hero{position:relative;isolation:isolate;background:#1A0D08;color:#fff;padding:196px 0 64px;overflow:hidden}
+/* Foto de fundo (espelhada para a pizza ficar à direita) e escurecimento para leitura do texto */
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1000") center/cover no-repeat;transform:scaleX(-1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,8,5,.92) 0%,rgba(20,8,5,.78) 45%,rgba(20,8,5,.35) 100%),linear-gradient(180deg,rgba(20,8,5,.55) 0%,rgba(20,8,5,0) 30%)}
+@media (max-width:759px){.hero::after{background:linear-gradient(180deg,rgba(20,8,5,.80) 0%,rgba(20,8,5,.72) 100%)}}
+@media (min-width:1000px){.hero::before{background-image:url("https://images.unsplash.com/photo-1669895616443-5d21d5acc6e0?auto=format&fit=crop&q=72&w=1920")}}
 .hero .wrap{display:grid;gap:28px}
+.hero .wrap>div{max-width:620px}
 .hero h1{font-size:clamp(40px,11vw,72px);font-weight:900}
 .hero h1 em{font-style:normal;color:var(--yellow-soft)}
 .hero p.sub{font-size:19px;opacity:.95;max-width:520px;margin:18px 0 26px}
@@ -119,9 +127,6 @@ section[id]{scroll-margin-top:16px}
 .proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .proof span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 13px;border-radius:999px;font-size:14px;font-weight:600}
 .proof b{color:var(--yellow-soft)}
-.hero-media{position:relative;margin:0 -22px;aspect-ratio:1/1;max-height:560px}
-.hero-media{background:var(--red-dark);border-radius:28px 28px 0 0}
-.hero-media img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px 28px 0 0;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .ill{position:absolute;right:12px;bottom:12px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -159,9 +164,8 @@ section[id]{scroll-margin-top:16px}
 .card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 30px rgba(126,15,18,.08);display:flex;flex-direction:column}
 .card{transition:transform .25s ease,box-shadow .25s ease}
 /* Fotos das pizzas sobem levemente ao passar o mouse */
-.hero-media,.story figure{transition:transform .25s ease,box-shadow .25s ease}
-.hero-media:hover,.story figure:hover{transform:translateY(-8px)}
-.hero-media:hover{box-shadow:0 26px 50px rgba(0,0,0,.35)}
+.story figure{transition:transform .25s ease,box-shadow .25s ease}
+.story figure:hover{transform:translateY(-8px)}
 .story figure:hover{box-shadow:0 20px 42px rgba(126,15,18,.25)}
 .card:hover{transform:translateY(-8px);box-shadow:0 20px 42px rgba(126,15,18,.2)}.card .head{background:var(--red);color:#fff;padding:22px 22px 18px;position:relative}
 .card.hl .head{background:var(--ink)}
@@ -253,9 +257,7 @@ footer a{color:#fff}
 @media (min-width:760px){
   section{padding:100px 0}
   .hero{padding-top:236px}
-  .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center;padding-bottom:70px}
-  .hero-media{margin:0;border-radius:28px}
-  .hero-media img.photo{border-radius:28px}
+  .hero{min-height:88vh;padding-bottom:90px}
   .grid4{grid-template-columns:repeat(2,1fr)}
   .story .wrap{grid-template-columns:1.1fr .9fr}
   .menu-grid{grid-template-columns:repeat(2,1fr)}
@@ -314,12 +316,6 @@ footer a{color:#fff}
         <span><b>★ 4,4</b> no Google · 34 avaliações</span>
         <span>Grande de 8 fatias a partir de <b>R$ 42</b></span>
       </div>
-    </div>
-
-    <div class="hero-media">
-      <!-- Foto ilustrativa (Unsplash, uso livre). Troque por uma foto real da casa quando tiver. -->
-      <img class="photo" src="https://images.unsplash.com/photo-1700760934249-93efbb574d23?fit=crop&crop=entropy&auto=format&q=72&w=900&h=900" srcset="https://images.unsplash.com/photo-1700760934249-93efbb574d23?fit=crop&crop=entropy&auto=format&q=72&w=600&h=600 600w, https://images.unsplash.com/photo-1700760934249-93efbb574d23?fit=crop&crop=entropy&auto=format&q=72&w=900&h=900 900w, https://images.unsplash.com/photo-1700760934249-93efbb574d23?fit=crop&crop=entropy&auto=format&q=72&w=1200&h=1200 1200w, https://images.unsplash.com/photo-1700760934249-93efbb574d23?fit=crop&crop=entropy&auto=format&q=72&w=1600&h=1600 1600w" sizes="(min-width:760px) 520px, 100vw" alt="Pizza de calabresa com tomate, azeitonas e muçarela derretida, vista de cima" width="1200" height="1200" fetchpriority="high">
-      <span class="ill">Imagem ilustrativa</span>
     </div>
   </div>
 </section>
