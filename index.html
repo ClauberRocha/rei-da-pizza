@@ -99,13 +99,13 @@ header.top .wrap{gap:10px}
 @media (max-width:420px){.brand{font-size:19px;gap:10px}.brand .logo{width:84px;height:84px}.status{font-size:12px;padding:6px 10px}}
 /* Menu de navegação */
 .menu{margin-top:10px}
-.menu ul{list-style:none;display:flex;gap:4px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 0}
+.menu ul{list-style:none;display:flex;gap:4px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 0}
 .menu ul::-webkit-scrollbar{display:none}
 .menu a{display:block;white-space:nowrap;color:#fff;text-decoration:none;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 0;text-shadow:0 1px 3px rgba(0,0,0,.35);transition:color .2s}
 .menu a:hover,.menu a:focus-visible,.menu a.menu-order{color:var(--yellow);outline:none}
 .menu a.menu-order:hover{color:var(--yellow-soft)}
 .menu li{display:flex;align-items:center}
-.menu li+li::before{content:"|";color:rgba(255,255,255,.35);font-weight:300;margin-right:14px}
+.menu li+li::before{content:"|";color:rgba(255,255,255,.35);font-weight:300;margin-right:12px}
 @media (min-width:760px){.menu ul{justify-content:safe center}.menu a{font-size:13px;letter-spacing:.04em}}
 @media (min-width:1000px){.menu.wrap{max-width:1200px}}
 section[id]{scroll-margin-top:16px}
@@ -258,6 +258,8 @@ footer a{color:#fff}
 .cta-order svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:480px){.cta-pair .cta{width:100%}}
 
+.hero-cta{justify-content:flex-start}
+
 /* Botão voltar ao topo */
 /* Fica no lado direito, empilhado acima do botão "Pedir no WhatsApp" */
 .totop{position:fixed;right:16px;bottom:86px;z-index:50;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--ink);color:var(--yellow-soft);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .3s,transform .3s}
@@ -302,10 +304,10 @@ footer a{color:#fff}
   <nav class="menu wrap" aria-label="Menu principal">
     <ul>
       <li><a href="#topo">Home</a></li>
+      <li><a class="menu-order" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener">Escolher Minha Pizza</a></li>
       <li><a href="#diferenciais">Por que pedir aqui</a></li>
       <li><a href="#historia">Sobre nós</a></li>
       <li><a href="#cardapio">Cardápio</a></li>
-      <li><a class="menu-order" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener">Fazer Pedido</a></li>
       <li><a href="#como-funciona">Simples assim</a></li>
       <li><a href="#avaliacoes">Quem pediu, aprovou</a></li>
       <li><a href="#duvidas">Dúvidas frequentes</a></li>
@@ -326,11 +328,12 @@ footer a{color:#fff}
   </div>
   <div class="wrap">
     <div>
-      <h1>Pizza <em>aberta na hora</em>, com borda recheada grátis.</h1>
-      <p class="sub">Massa de longa fermentação, leve e crocante. Sai do forno no João de Deus e chega quentinha na sua casa.</p>
-      <a class="cta js-wa" href="https://wa.me/5598991325244" data-msg="Olá, Rei da Pizza! Vim pelo site e quero fazer um pedido.">
-        <svg><use href="#wa"/></svg> Pedir no WhatsApp
-      </a>
+      <h1><em>Fresquinha</em> do forno pra sua casa e com borda recheada grátis. <em>Peça já!</em></h1>
+      <p class="sub">Massa de longa fermentação, leve e crocante. Sai do forno e chega quentinha na sua casa.</p>
+      <div class="cta-pair hero-cta">
+        <a class="cta js-wa" href="https://wa.me/5598991325244" data-msg="Olá, Rei da Pizza! Vim pelo site e quero fazer um pedido."><svg><use href="#wa"/></svg> Pedir no WhatsApp</a>
+        <a class="cta cta-order" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Escolher minha pizza</a>
+      </div>
       <p class="cta-note">(98) 99132-5244 · atendimento de terça a domingo, a partir das 18h</p>
       <div class="proof">
         <span><b>★ 4,4</b> no Google · 34 avaliações</span>
@@ -452,15 +455,14 @@ footer a{color:#fff}
           <li><b>Carne seca</b></li>
           <li><b>Geleia de pimenta</b> e pimenta biquinho</li>
           <li>Orégano</li>
-          <li>Pergunte o valor no WhatsApp</li>
         </ul></div>
       </article>
 
       <article class="card">
-        <div class="head"><h3>Premium</h3><div class="price">R$ 56 <small>a R$ 58 · grande</small></div></div>
+        <div class="head"><h3>Premium</h3><div class="price"><small>a partir de</small> R$ 56 <small>grande</small></div></div>
         <div class="body"><ul>
           <li><b>Lombo</b> · lombo canadense, cebola e azeitona · R$ 56</li>
-          <li><b>Calabresa com Cheddar Original</b> · R$ 58</li>
+          <li><b>Calabresa com Cheddar Original</b></li>
         </ul></div>
       </article>
 
@@ -468,7 +470,6 @@ footer a{color:#fff}
         <div class="head"><span class="tag">Pra galera</span><h3>Pizza Trem</h3><div class="price">R$ 130 <small>32 pedaços</small></div></div>
         <div class="body"><ul>
           <li>Feita pra aniversário, reunião de trabalho e confraternização</li>
-          <li>Todo mundo come, ninguém fica olhando</li>
         </ul></div>
       </article>
 
@@ -477,8 +478,8 @@ footer a{color:#fff}
         <div class="body"><ul>
           <li><b>Calzone de Calabresa</b> · com requeijão e parmesão</li>
           <li><b>Calzone de Presunto</b> · com tomate, requeijão e parmesão</li>
-          <li>Refrigerante lata · R$ 6</li>
-          <li>Coca-Cola ou Guaraná Antarctica 1 L · R$ 11</li>
+          <li>Refrigerante lata</li>
+          <li>Coca-Cola ou Guaraná Antarctica 1&nbsp;L</li>
         </ul></div>
       </article>
     </div>
@@ -493,7 +494,7 @@ footer a{color:#fff}
 
     <div class="block-cta cta-pair">
       <a class="cta js-wa" href="https://wa.me/5598991325244" data-msg="Olá, Rei da Pizza! Vi o cardápio no site e quero fazer um pedido."><svg><use href="#wa"/></svg> Pedir no WhatsApp</a>
-      <a class="cta cta-order" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Fazer pedido</a>
+      <a class="cta cta-order" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Escolher minha pizza</a>
     </div>
   </div>
 </section>
