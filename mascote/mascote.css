@@ -59,17 +59,10 @@
   100% { transform: translateY(0) scale(1) rotate(0); }
 }
 
-/* Celular */
-@media (max-width: 768px) {
+/* Celular e tablet: o mascote não aparece (só no computador) */
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
   .mascote {
-    height: 80px;
-    bottom: 6px;
-  }
-}
-/* Celular pequeno: mascote menor para cobrir menos texto */
-@media (max-width: 480px) {
-  .mascote {
-    height: 64px;
+    display: none;
   }
 }
 

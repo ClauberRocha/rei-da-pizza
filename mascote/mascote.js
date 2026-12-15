@@ -230,10 +230,23 @@
 
   // Só monta o mascote (e baixa os vídeos) depois que a página terminou de carregar,
   // para não disputar internet com a foto do topo e o conteúdo.
-  if (document.readyState === 'complete') {
+  // Só aparece no computador (tela acima de 768 px e mouse). No celular e no tablet
+  // o mascote não é montado e os vídeos nem são baixados.
+  var telaComputador = window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
+  var iniciado = false;
+  function iniciarSeComputador() {
+    if (iniciado || !telaComputador.matches) return;
+    iniciado = true;
     iniciar();
+  }
+  // Se a janela do computador for aumentada depois, o mascote aparece
+  if (telaComputador.addEventListener) telaComputador.addEventListener('change', iniciarSeComputador);
+  else if (telaComputador.addListener) telaComputador.addListener(iniciarSeComputador);
+
+  if (document.readyState === 'complete') {
+    iniciarSeComputador();
   } else {
-    window.addEventListener('load', iniciar);
+    window.addEventListener('load', iniciarSeComputador);
   }
 
   // Acesso manual, se quiser disparar o pulo por outro evento:
