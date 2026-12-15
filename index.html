@@ -203,6 +203,14 @@ section[id]{scroll-margin-top:16px}
 .hero .wrap>div{max-width:620px}
 .hero h1{font-size:clamp(40px,11vw,72px);font-weight:900}
 .hero h1 em{font-style:normal;color:var(--yellow-soft)}
+/* Título em 3 linhas no computador: "Fresquinha do forno pra sua / casa e com borda recheada grátis. / Peça já!"
+   No celular e tablet as quebras somem e o texto se ajusta sozinho à largura da tela. */
+.hero h1 .br-pc{display:none}
+@media (min-width:1000px){
+  .hero .wrap>div{max-width:960px}
+  .hero h1{font-size:clamp(40px,4.3vw,52px)}
+  .hero h1 .br-pc{display:inline}
+}
 .hero p.sub{font-size:19px;opacity:.95;max-width:520px;margin:18px 0 26px}
 .hero .cta-note{color:#FFE2B8}
 .proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -500,7 +508,7 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
   </div>
   <div class="wrap">
     <div>
-      <h1><em>Fresquinha</em> do forno pra sua casa e com borda recheada grátis. <em>Peça já!</em></h1>
+      <h1><em>Fresquinha</em> do forno pra sua<br class="br-pc"> casa e com borda recheada grátis.<br class="br-pc"> <em>Peça já!</em></h1>
       <p class="sub">Massa de longa fermentação, leve e crocante. Sai do forno e chega quentinha na sua casa.</p>
       <div class="cta-pair hero-cta">
         <a class="cta js-wa" href="https://wa.me/5598991325244" data-msg="Olá, Rei da Pizza! Vim pelo site e quero fazer um pedido."><svg><use href="#wa"/></svg> Pedir no WhatsApp</a>
