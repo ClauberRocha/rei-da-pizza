@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://delivery2.yooga.com.br https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cardápio completo | Rei da Pizza · João de Deus, São Luís</title>
 <meta name="description" content="Cardápio do Rei da Pizza com preços atualizados de todas as pizzas (individual, média, grande e meio a meio), bordas, Pizza Trem, calzones e bebidas. Monte seu pedido e envie pelo WhatsApp. Delivery no João de Deus, São Luís - MA.">
 <meta name="theme-color" content="#B3191C">
@@ -353,7 +355,7 @@ legend small{font:700 14px "Nunito Sans",sans-serif;color:var(--mute)}
   </form>
 </dialog>
 
-<dialog class="sheet" id="sac" aria-labelledby="sac-t">
+<dialog class="sheet" id="sac" aria-labelledby="sac-t" data-clarity-mask="True">
   <form class="sh-in" id="sac-f" novalidate>
     <div class="sh-h"><h2 id="sac-t">Sua sacola</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></div>
     <div class="sh-b">
@@ -378,6 +380,7 @@ legend small{font:700 14px "Nunito Sans",sans-serif;color:var(--mute)}
         </div></fieldset>
         <div id="c-trocow" hidden><label class="fld">Troco para quanto? <small>(opcional)</small><input id="c-troco" inputmode="decimal" maxlength="10" placeholder="Ex.: 100"></label></div>
         <label class="fld">Observações do pedido <small>(opcional)</small><textarea id="c-obs" rows="2" maxlength="200"></textarea></label>
+        <p class="alt">Seu nome e endereço ficam salvos só neste aparelho, para agilizar o próximo pedido, e seguem para a pizzaria apenas quando você envia a mensagem no WhatsApp. <a href="privacidade.html">Saiba mais</a>.</p>
         <p class="alt">Prefere pagar online? <a href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener">Peça pelo app de delivery</a>.<br><strong>Atenção:</strong> os itens desta sacola não passam para o app. Lá, o pedido deverá ser feito novamente.</p>
       </div>
     </div>
@@ -405,6 +408,7 @@ const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(
 /* Chave estável para casar o mesmo sabor/borda entre tamanhos e entre a API e a cópia de segurança */
 const key=s=>norm(s).replace(/cremos[oa]/g,' ').replace(/\bc\/\s*/g,' ').replace(/\b(com|de)\b/g,' ').replace(/[^a-z0-9]/g,'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const urlImg=u=>(typeof u==='string'&&/^https:\/\//i.test(u))?u:'';
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const track=(ev,p)=>{try{window.dataLayer.push(Object.assign({event:ev},p||{}));if(window.REI_MEDICAO.ga4)gtag('event',ev,p||{});if(window.clarity)clarity('event',ev);}catch(e){}};
@@ -452,7 +456,7 @@ function lerAPI(cats,loja){
   ['ind','med','gra'].forEach(t=>{if(!sz[t]||!sz[t].one||!sz[t].two) throw new Error('tamanho ausente: '+t);});
   let trem=null;
   if(cg&&cg.items[0]){const it=cg.items[0];trem=parte(it);trem.n='Pizza Trem';trem.f=parseInt((it.name.match(/\d+/)||[])[0])||32;}
-  const simples=c=>c?c.items.filter(i=>!(i.choices||[]).length).map(i=>{const x=ITEM[i.id]||[];return {id:String(i.id),n:x[1]||clean(i.name),d:x[2]||clean(i.description||''),p:+(i.promotional_price!=null?i.promotional_price:i.price)||0,img:x[0]||i.img}}):[];
+  const simples=c=>c?c.items.filter(i=>!(i.choices||[]).length).map(i=>{const x=ITEM[i.id]||[];return {id:String(i.id),n:x[1]||clean(i.name),d:x[2]||clean(i.description||''),p:+(i.promotional_price!=null?i.promotional_price:i.price)||0,img:x[0]||urlImg(i.img)}}):[];
   return {flv:[...flv.values()],sz,trem,calz:simples(cc),beb:simples(cb),loja:loja||null,vivo:true};
 }
 /* Cópia de segurança: usada se o cardápio online não responder */
@@ -500,8 +504,22 @@ function descPizza(sel){
 const simplesPor=id=>M.calz.concat(M.beb).find(i=>i.id===id);
 
 /* ===================== Sacola (guardada neste aparelho) ===================== */
+/* Valida a sacola salva no aparelho: dados alterados ou corrompidos são descartados (evita injeção de código e travamento da página) */
+const KEYRE=/^[a-z0-9]{1,60}$/;
+function linhaValida(l){
+  if(!l||typeof l!=='object') return null;
+  const q=Math.floor(+l.q); if(!(q>=1&&q<=50)) return null;
+  if(l.t==='item') return /^[0-9]{1,12}$/.test(String(l.id))?{t:'item',id:String(l.id),q}:null;
+  if(l.t!=='pizza'||!l.sel||typeof l.sel!=='object') return null;
+  const x=l.sel;
+  if(!['ind','med','gra','trem'].includes(x.t)||![1,2].includes(x.n)) return null;
+  if(!Array.isArray(x.fl)||!x.fl.length||x.fl.length>4||!x.fl.every(k=>KEYRE.test(k))) return null;
+  if(!KEYRE.test(x.b)) return null;
+  if(!Array.isArray(x.a)||x.a.length>5||!x.a.every(k=>KEYRE.test(k))) return null;
+  return {t:'pizza',sel:{t:x.t,n:x.n,fl:x.fl.slice(),b:x.b,a:x.a.slice(),obs:String(x.obs||'').slice(0,140)},q};
+}
 let cart=store.get('rei_sacola_v1',[]);
-if(!Array.isArray(cart)) cart=[];
+cart=Array.isArray(cart)?cart.map(linhaValida).filter(Boolean).slice(0,40):[];
 const salvar=()=>store.set('rei_sacola_v1',cart);
 function linhaPreco(l){ if(l.t==='pizza') return precoPizza(l.sel); const i=simplesPor(l.id); return i?i.p:null; }
 function totais(){ let n=0,v=0; cart.forEach(l=>{const p=linhaPreco(l); if(p!=null){n+=l.q;v+=p*l.q;}}); return {n,v}; }
@@ -524,7 +542,7 @@ let tmo;
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(tmo); tmo=setTimeout(()=>el.classList.remove('show'),1800); }
 
 /* ===================== Renderização do cardápio ===================== */
-const stepper=(id,q)=>q?`<div class="step"><button type="button" data-item="${id}" data-d="-1" aria-label="Diminuir">−</button><output>${q}</output><button type="button" data-item="${id}" data-d="1" aria-label="Aumentar">+</button></div>`:`<button class="add" type="button" data-item="${id}" data-d="1">Adicionar</button>`;
+const stepper=(id,q)=>{id=esc(id);q=+q||0;return q?`<div class="step"><button type="button" data-item="${id}" data-d="-1" aria-label="Diminuir">−</button><output>${q}</output><button type="button" data-item="${id}" data-d="1" aria-label="Aumentar">+</button></div>`:`<button class="add" type="button" data-item="${id}" data-d="1">Adicionar</button>`;};
 const card=(img,t,d,preco,pre,dark,acao)=>`<article class="card"><div class="ph${dark?' dark':''}"><img src="${esc(img||'img/icon-192.png')}" alt="${esc(t)}" loading="lazy" decoding="async"></div><div class="tx"><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:''}<div class="price">${pre?`<small>${pre}</small>`:''}${R(preco)}</div><div class="act">${acao||''}</div></div></article>`;
 const minUm=t=>Math.min(...Object.values(M.sz[t].one.fl));
 
@@ -678,9 +696,10 @@ $('#mont-f').addEventListener('submit',e=>{
 
 /* ===================== Sacola: tela de finalização ===================== */
 const cli=store.get('rei_cliente_v1',{});
-['nome','end','ref'].forEach(k=>{if(cli[k])$('#c-'+k).value=cli[k];});
-if(cli.tipo){const r=document.querySelector(`input[name=tipo][value="${cli.tipo}"]`);if(r)r.checked=true;}
-if(cli.pag){const r=document.querySelector(`input[name=pag][value="${cli.pag}"]`);if(r)r.checked=true;}
+['nome','end','ref'].forEach(k=>{if(typeof cli[k]==='string')$('#c-'+k).value=cli[k].slice(0,140);});
+const marcar=(nome,val)=>{const r=[...document.querySelectorAll(`input[name=${nome}]`)].find(i=>i.value===val);if(r)r.checked=true;};
+if(typeof cli.tipo==='string') marcar('tipo',cli.tipo);
+if(typeof cli.pag==='string') marcar('pag',cli.pag);
 function formExtras(){
   const tipo=document.querySelector('input[name=tipo]:checked').value, pag=document.querySelector('input[name=pag]:checked').value;
   $('#c-endw').hidden=tipo!=='entrega'; $('#c-trocow').hidden=pag!=='Dinheiro';
