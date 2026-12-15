@@ -47,7 +47,7 @@
       el.defaultMuted = true;
       el.playsInline = true;
       el.loop = emLoop;
-      el.preload = 'auto';
+      el.preload = 'auto';          // só é criado depois que a página termina de carregar
       el.setAttribute('muted', '');
       el.setAttribute('playsinline', '');
       el.setAttribute('disablepictureinpicture', '');
@@ -64,13 +64,10 @@
   var flip = document.createElement('div');
   flip.className = 'mascote__flip';
 
-  var andar = criarMidia('mascote-andando', 'mascote__andar', true);
-  var pulo = criarMidia('mascote-pulando', 'mascote__pulo', false);
+  // Os vídeos só são criados em iniciar(), depois que a página carregou
+  var andar = null;
+  var pulo = null;
   var puloFalhou = false;
-  pulo.addEventListener('error', function () { puloFalhou = true; });
-
-  flip.appendChild(andar);
-  flip.appendChild(pulo);
   raiz.appendChild(flip);
 
   // ---------- Estado ----------
@@ -84,8 +81,18 @@
     return window.innerWidth <= 768 ? CONFIG.velocidadeCelular : CONFIG.velocidadeDesktop;
   }
 
+  // Não deixa o mascote entrar na área dos botões flutuantes do canto direito
+  // (Pedir no WhatsApp e voltar ao topo) enquanto eles estiverem visíveis.
+  var botoesFlutuantes = ['float', 'totop'];
   function limiteDireito() {
-    return window.innerWidth - raiz.offsetWidth - CONFIG.margem;
+    var max = window.innerWidth - raiz.offsetWidth - CONFIG.margem;
+    for (var i = 0; i < botoesFlutuantes.length; i++) {
+      var b = document.getElementById(botoesFlutuantes[i]);
+      if (b && b.classList.contains('show')) {
+        max = Math.min(max, b.getBoundingClientRect().left - raiz.offsetWidth - CONFIG.margem);
+      }
+    }
+    return Math.max(max, CONFIG.margem);
   }
 
   function tocar(el) {
@@ -107,7 +114,8 @@
       var max = limiteDireito();
 
       if (x >= max) {
-        x = max;
+        // se os botões flutuantes apareceram com o mascote na frente, ele volta andando (sem pular de lugar)
+        if (direcao === 1 && x - max < 2) x = max;
         direcao = -1;
         raiz.classList.add('mascote--esquerda');
       } else if (x <= CONFIG.margem) {
@@ -122,6 +130,7 @@
 
   // ---------- Pulo de alegria ----------
   function pular() {
+    if (!pulo) return;              // mascote ainda não apareceu
     pausado = true;
     clearTimeout(timerPulo);
 
@@ -171,6 +180,10 @@
     // Ctrl/Cmd/Shift + clique e botão do meio seguem o comportamento normal
     var cliqueComum = e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
 
+    // Links que abrem em nova aba seguem na hora (sem atraso): o navegador não bloqueia
+    // e o cliente nunca sai do site. O mascote pula mesmo assim.
+    if (link && link.target === '_blank') link = null;
+
     if (link && link.href && cliqueComum) {
       e.preventDefault();
       if (link.getAttribute('data-mascote-aguardando')) return; // evita clique duplo
@@ -196,7 +209,7 @@
 
   // Economiza bateria: pausa o vídeo quando a aba fica oculta
   document.addEventListener('visibilitychange', function () {
-    if (andar.tagName !== 'VIDEO') return;
+    if (!andar || andar.tagName !== 'VIDEO') return;
     if (document.hidden) andar.pause();
     else if (!pausado) tocar(andar);
     ultimoTempo = null;
@@ -204,16 +217,23 @@
 
   // ---------- Início ----------
   function iniciar() {
+    andar = criarMidia('mascote-andando', 'mascote__andar', true);
+    pulo = criarMidia('mascote-pulando', 'mascote__pulo', false);
+    pulo.addEventListener('error', function () { puloFalhou = true; });
+    flip.appendChild(andar);
+    flip.appendChild(pulo);
     document.body.appendChild(raiz);
     raiz.style.transform = 'translate3d(' + x + 'px, 0, 0)';
     tocar(andar);
     requestAnimationFrame(passo);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', iniciar);
-  } else {
+  // Só monta o mascote (e baixa os vídeos) depois que a página terminou de carregar,
+  // para não disputar internet com a foto do topo e o conteúdo.
+  if (document.readyState === 'complete') {
     iniciar();
+  } else {
+    window.addEventListener('load', iniciar);
   }
 
   // Acesso manual, se quiser disparar o pulo por outro evento:
