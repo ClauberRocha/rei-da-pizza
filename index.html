@@ -89,7 +89,7 @@ body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-heigh
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
-section{padding:76px 0}
+section{padding:48px 0}
 h1,h2,h3{font-family:var(--serif);line-height:1.08;letter-spacing:-.01em}
 h2{font-size:clamp(30px,7vw,46px);margin-bottom:14px}
 .kicker{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
@@ -101,7 +101,7 @@ h2{font-size:clamp(30px,7vw,46px);margin-bottom:14px}
 .cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,211,102,.45)}
 .cta svg{width:24px;height:24px;flex:none}
 .cta-note{font-size:14px;color:var(--muted);margin-top:10px}
-.block-cta{margin-top:36px;text-align:center}
+.block-cta{margin-top:26px;text-align:center}
 
 /* Topo */
 header.top{position:absolute;top:0;left:0;right:0;z-index:5;padding:16px 0}
@@ -219,7 +219,7 @@ section[id]{scroll-margin-top:16px}
 .offer a{font-weight:800;color:var(--red-dark)}
 
 /* Diferenciais */
-.grid4{display:grid;gap:16px;margin-top:34px}
+.grid4{display:grid;gap:16px;margin-top:26px}
 .feat{background:#fff;border-radius:var(--r);padding:24px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px rgba(126,15,18,.07)}
 .feat .ic{width:54px;height:54px;border-radius:16px;background:var(--cream-2);display:grid;place-items:center;margin-bottom:14px}
 .feat .ic svg{width:30px;height:30px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -236,6 +236,18 @@ section[id]{scroll-margin-top:16px}
 .promise li::before{content:"✓";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
 .promise b{color:var(--ink)}
 .story-cta{justify-content:flex-start;margin-top:26px}
+/* Sobre nós recolhível (começa fechado em todas as telas) */
+.story-extra{display:none}
+.story.aberto .story-extra{display:block;animation:abrir .3s ease}
+@keyframes abrir{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ler-mais{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;margin:0 0 12px;font:inherit;font-size:16px;font-weight:700;color:var(--red);cursor:pointer;min-height:44px}
+.ler-mais:hover .ler-txt{text-decoration:underline}
+.ler-mais:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:8px}
+.ler-mais .seta{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;transition:transform .25s}
+.ler-mais .seta svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.story.aberto .ler-mais .seta{transform:rotate(180deg)}
+/* Foto mais baixa para acompanhar o texto recolhido */
+.story .wrap figure{aspect-ratio:4/3}
 .story figure{border-radius:var(--r);overflow:hidden;background:var(--red);aspect-ratio:4/5;position:relative}
 .story figure img{width:100%;height:100%;object-fit:cover}
 .story figcaption{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:6px 10px;border-radius:10px}
@@ -265,7 +277,7 @@ section[id]{scroll-margin-top:16px}
 .extras b{color:var(--red)}
 
 /* Como funciona */
-.steps{display:grid;gap:16px;margin-top:34px;counter-reset:s}
+.steps{display:grid;gap:16px;margin-top:26px;counter-reset:s}
 .step{background:#fff;border-radius:var(--r);padding:24px 24px 24px 84px;position:relative;box-shadow:0 10px 30px rgba(126,15,18,.06)}
 .step::before{counter-increment:s;content:counter(s);position:absolute;left:22px;top:22px;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--serif);font-weight:900;font-size:22px;display:grid;place-items:center}
 .step h3{font-size:21px;margin-bottom:4px}
@@ -278,7 +290,7 @@ section[id]{scroll-margin-top:16px}
 .score{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.1);padding:12px 18px;border-radius:16px;margin-top:18px}
 .score b{font-family:var(--serif);font-size:34px;color:var(--yellow-soft)}
 .stars{color:var(--yellow);letter-spacing:2px;font-size:18px}
-.rev-grid{display:grid;gap:16px;margin-top:30px}
+.rev-grid{display:grid;gap:16px;margin-top:24px}
 .rev{background:#fff;color:var(--ink);border-radius:var(--r);padding:24px}
 .rev q{display:block;font-family:var(--serif);font-size:21px;line-height:1.3;quotes:"“" "”"}
 .rev .who{margin-top:14px;font-size:14px;color:var(--muted)}
@@ -287,7 +299,7 @@ section[id]{scroll-margin-top:16px}
 .src a{color:#fff}
 
 /* FAQ */
-.faq{max-width:760px;margin:30px auto 0}
+.faq{max-width:760px;margin:24px auto 0}
 details{background:#fff;border-radius:16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(126,15,18,.06)}
 summary{cursor:pointer;list-style:none;padding:20px 56px 20px 22px;font-weight:700;font-size:17px;position:relative}
 summary::-webkit-details-marker{display:none}
@@ -345,9 +357,9 @@ footer .privacidade a{display:inline-block;padding:6px 0}
 .totop svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
 @media (min-width:760px){
-  section{padding:100px 0}
+  section{padding:60px 0}
   .hero{padding-top:236px}
-  .hero{min-height:88vh;padding-bottom:90px}
+  .hero{min-height:88vh;padding-bottom:64px}
   .grid4{grid-template-columns:repeat(2,1fr)}
   .story .wrap{grid-template-columns:1.1fr .9fr}
   .menu-grid{grid-template-columns:repeat(2,1fr)}
@@ -365,7 +377,7 @@ footer .privacidade a{display:inline-block;padding:6px 0}
    ========================================================= */
 .so-celular{display:none}
 @media (max-width:759px){
-  section{padding:52px 0}
+  section{padding:40px 0}
   h2{margin-bottom:10px}
   .lead{font-size:16.5px}
   .so-celular{display:revert}
@@ -391,10 +403,6 @@ footer .privacidade a{display:inline-block;padding:6px 0}
   .story figure{display:none}
   .story .wrap{gap:0}
   .story p{font-size:16.5px}
-  .story-extra{display:none}
-  .story.aberto .story-extra{display:block}
-  .ler-mais{display:inline-block;background:none;border:0;padding:4px 0 10px;font:inherit;font-weight:700;color:var(--red);text-decoration:underline;cursor:pointer;min-height:44px}
-  .story.aberto .ler-mais{display:none}
 
   /* Cardápio em sanfona: toca na categoria para abrir */
   .menu-grid{gap:10px;margin-top:24px}
@@ -466,7 +474,7 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
       <li><a href="cardapio.html">Cardápio</a></li>
       <li><a href="#diferenciais">Por que pedir aqui</a></li>
       <li><a href="#historia">Sobre nós</a></li>
-      <li><a href="#como-funciona">Simples assim</a></li>
+      <li><a href="#como-funciona">3 Passos</a></li>
       <li><a href="#avaliacoes">Quem pediu, aprovou</a></li>
       <li><a href="#duvidas">Dúvidas frequentes</a></li>
     </ul>
@@ -558,8 +566,7 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
       <span class="kicker">Sobre nós</span>
       <h2>A pizzaria do bairro que faz a sua pizza como faria pra própria família</h2>
       <p>O Rei da Pizza nasceu no João de Deus, de gente que acredita em trabalho duro e em Deus no comando. Não somos uma rede nem uma cozinha industrial. Somos a pizzaria do bairro, e cada pedido é feito com esse cuidado.</p>
-      <button class="ler-mais so-celular" type="button" aria-expanded="false">Ler mais sobre a gente</button>
-      <div class="story-extra">
+      <div class="story-extra" id="story-extra">
       <p>Aqui a massa não vem pronta de pacote. Ela descansa horas em longa fermentação, só é aberta quando o seu pedido chega e vai direto pro forno quente. Por isso fica leve, crocante e não pesa no estômago. E toda pizza já sai com borda de requeijão, sem cobrar nada a mais.</p>
       <p>Pra reunir a família no domingo, comemorar com os amigos ou salvar o jantar no meio da semana: a gente quer que você abra a caixa e sinta que valeu cada fatia.</p>
       <ul class="promise">
@@ -568,6 +575,7 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
         <li><b>Nota 4,4 no Google</b>, com 34 avaliações de clientes</li>
       </ul>
       </div>
+      <button class="ler-mais" type="button" aria-expanded="false" aria-controls="story-extra"><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span><span class="ler-txt">Ler mais sobre a gente</span></button>
       <p class="sign">Rei da Pizza… sempre com você.</p>
       <div class="block-cta cta-pair story-cta">
         <a class="cta js-wa" href="https://wa.me/5598991325244" data-msg="Olá, Rei da Pizza! Vim pelo site e quero fazer um pedido."><svg><use href="#wa"/></svg> Pedir no WhatsApp</a>
@@ -586,7 +594,7 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
 <section id="como-funciona" style="background:var(--cream-2)">
   <div class="wrap">
     <div class="center">
-      <span class="kicker">Simples assim</span>
+      <span class="kicker">3 Passos</span>
       <h2>Do WhatsApp pra sua mesa em 3 passos</h2>
     </div>
     <div class="steps">
@@ -733,9 +741,15 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
 
   // ===== Versão enxuta no celular =====
   var celular=window.matchMedia('(max-width:759px)');
-  // Sobre nós: "Ler mais"
+  // Sobre nós: seta para abrir e recolher o texto
   var lerMais=document.querySelector('.ler-mais');
-  if(lerMais){lerMais.addEventListener('click',function(){document.querySelector('.story').classList.add('aberto');lerMais.setAttribute('aria-expanded','true');});}
+  if(lerMais){lerMais.addEventListener('click',function(){
+    var story=document.querySelector('.story'), aberto=story.classList.toggle('aberto');
+    lerMais.setAttribute('aria-expanded',aberto?'true':'false');
+    lerMais.querySelector('.ler-txt').textContent=aberto?'Mostrar menos':'Ler mais sobre a gente';
+    // ao recolher, volta a mostrar o início da seção
+    if(!aberto && story.getBoundingClientRect().top<0) story.scrollIntoView({behavior:'smooth'});
+  });}
   // Cardápio em sanfona: no celular só a primeira categoria começa aberta
   var cards=document.querySelectorAll('#cardapio .card');
   function montarSanfona(){
