@@ -51,6 +51,23 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
 footer .priv{display:block;margin-top:10px;font-size:13px;opacity:.8}
 footer .priv a{color:#fff}
 footer{padding-bottom:110px}
+/* Botão voltar ao topo (igual ao da página inicial), empilhado acima do WhatsApp */
+.totop{position:fixed;right:16px;bottom:86px;z-index:50;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:#2A1A12;color:#FFD86B;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .3s,transform .3s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:#7E0F12}
+.totop:focus-visible{outline:3px solid #F5B21B;outline-offset:3px}
+.totop svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:420px){.totop{right:19px;bottom:88px}}
+/* Efeito ao passar o mouse nas imagens (só em computador, com mouse) */
+.card,.hero figure img,.big img{transition:transform .3s ease,box-shadow .3s ease}
+.card .ph{overflow:hidden}
+.card .ph img{transition:transform .4s ease}
+@media (hover:hover) and (pointer:fine){
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(126,15,18,.18)}
+  .card:hover .ph img{transform:scale(1.08)}
+  .hero figure:hover img{transform:scale(1.04) rotate(-3deg)}
+  .big img:hover{transform:scale(1.03);box-shadow:0 22px 44px rgba(0,0,0,.35)}
+}
 </style>
 </head>
 <body>
@@ -278,6 +295,23 @@ links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io
 <a class="float" id="float" href="https://wa.me/5598991325244?text=Ol%C3%A1%2C%20Rei%20da%20Pizza!%20Vi%20o%20card%C3%A1pio%20no%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir no WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.6-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.6S21.9 26.1 16 26.1z"/></svg><span>Pedir no WhatsApp</span>
 </a>
+<button class="totop" id="totop" type="button" aria-label="Voltar ao início da página" title="Voltar ao início">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script>
+// Voltar ao topo: aparece depois que o topo da página sai da tela
+(function(){
+  var t=document.getElementById('totop'), topo=document.querySelector('.hero');
+  if('IntersectionObserver' in window && topo){
+    new IntersectionObserver(function(e){t.classList.toggle('show',!e[0].isIntersecting);}).observe(topo);
+  } else { t.classList.add('show'); }
+  t.addEventListener('click',function(){
+    var reduzir=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduzir?'auto':'smooth'});
+    var marca=document.querySelector('.sitebar a'); if(marca) marca.focus({preventScroll:true});
+  });
+})();
+</script>
 <script>
 // Registra cliques de pedido desta página (local começa com "cardapio-")
 document.addEventListener('click',function(e){
