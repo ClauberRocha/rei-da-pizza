@@ -352,6 +352,67 @@ footer a{color:#fff}
 }
 @media (min-width:1000px){.grid4{grid-template-columns:repeat(4,1fr)}.menu-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:420px){.float span{display:none}.float{padding:15px}.totop{right:19px;bottom:88px}}
+/* =========================================================
+   VERSÃO ENXUTA PARA CELULAR (até 759 px)
+   Mesmo HTML; aqui só muda a apresentação.
+   ========================================================= */
+.so-celular{display:none}
+@media (max-width:759px){
+  section{padding:52px 0}
+  h2{margin-bottom:10px}
+  .lead{font-size:16.5px}
+  .so-celular{display:revert}
+  .so-computador{display:none !important}
+
+  /* Menos botões repetidos: o botão flutuante do WhatsApp já fica sempre visível */
+  #diferenciais .block-cta,#como-funciona .block-cta,#avaliacoes .block-cta,#duvidas .block-cta,
+  .story-cta,.story-cta+.cta-note{display:none}
+
+  /* Faixas que deslizam para o lado (diferenciais e avaliações) */
+  .grid4,.rev-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    margin:24px -22px 0;padding:4px 22px 14px;scroll-padding:0 22px;scrollbar-width:none}
+  .grid4::-webkit-scrollbar,.rev-grid::-webkit-scrollbar{display:none}
+  .grid4>.feat,.rev-grid>.rev{flex:0 0 80%;scroll-snap-align:start}
+  .feat{padding:18px}
+  .feat .ic{width:44px;height:44px;margin-bottom:10px}
+  .feat h3{font-size:19px}
+  .rev q{font-size:19px}
+  .deslize{display:block;margin-top:2px;font-size:13px;color:var(--muted);text-align:center}
+  .reviews .deslize{color:#F6D5C3}
+
+  /* Sobre nós: só o essencial + "Ler mais" */
+  .story figure{display:none}
+  .story .wrap{gap:0}
+  .story p{font-size:16.5px}
+  .story-extra{display:none}
+  .story.aberto .story-extra{display:block}
+  .ler-mais{display:inline-block;background:none;border:0;padding:4px 0 10px;font:inherit;font-weight:700;color:var(--red);text-decoration:underline;cursor:pointer;min-height:44px}
+  .story.aberto .ler-mais{display:none}
+
+  /* Cardápio em sanfona: toca na categoria para abrir */
+  .menu-grid{gap:10px;margin-top:24px}
+  .card .head{padding:16px 54px 14px 18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .card .head::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-30%) rotate(-135deg);transition:transform .2s}
+  .card.fechado .head::after{transform:translateY(-70%) rotate(45deg)}
+  .card .tag{position:static;display:inline-block;margin-bottom:6px;font-size:11px}
+  .card h3{font-size:22px}
+  .card .price{font-size:26px}
+  .card.fechado .body{display:none}
+  .card:hover{transform:none}
+  .extras{gap:8px}
+  .extras span{font-size:14px;padding:8px 12px}
+
+  /* Como funciona mais compacto */
+  .step{padding:18px 18px 18px 74px}
+  .step::before{left:18px;top:18px;width:40px;height:40px;font-size:20px}
+
+  /* Mapa pesado vira botão */
+  .map{display:none}
+  .btn-mapa{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 18px;min-height:48px;border-radius:999px;background:#fff;color:var(--red-dark) !important;text-decoration:none;font-weight:800}
+  .addr a.so-computador{display:none}
+  .hours{padding:18px}
+}
+
 </style>
 <link rel="stylesheet" href="mascote/mascote.css">
 <!-- ===== MEDIÇÃO DE VISITAS E CLIQUES =====
@@ -476,6 +537,7 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
         <p>Grande de 8 fatias a partir de R$ 42, já com a borda recheada. Pizza boa que cabe no bolso.</p>
       </article>
     </div>
+    <span class="deslize so-celular" aria-hidden="true">Deslize para o lado →</span>
     <div class="block-cta">
       <a class="cta js-wa" href="https://wa.me/5598991325244" data-msg="Olá, Rei da Pizza! Vim pelo site e quero fazer um pedido."><svg><use href="#wa"/></svg> Pedir no WhatsApp</a>
     </div>
@@ -489,6 +551,8 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
       <span class="kicker">Sobre nós</span>
       <h2>A pizzaria do bairro que faz a sua pizza como faria pra própria família</h2>
       <p>O Rei da Pizza nasceu no João de Deus, de gente que acredita em trabalho duro e em Deus no comando. Não somos uma rede nem uma cozinha industrial. Somos a pizzaria do bairro, e cada pedido é feito com esse cuidado.</p>
+      <button class="ler-mais so-celular" type="button" aria-expanded="false">Ler mais sobre a gente</button>
+      <div class="story-extra">
       <p>Aqui a massa não vem pronta de pacote. Ela descansa horas em longa fermentação, só é aberta quando o seu pedido chega e vai direto pro forno quente. Por isso fica leve, crocante e não pesa no estômago. E toda pizza já sai com borda de requeijão, sem cobrar nada a mais.</p>
       <p>Pra reunir a família no domingo, comemorar com os amigos ou salvar o jantar no meio da semana: a gente quer que você abra a caixa e sinta que valeu cada fatia.</p>
       <ul class="promise">
@@ -496,6 +560,7 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
         <li><b>Borda recheada grátis</b> em todas as pizzas</li>
         <li><b>Nota 4,4 no Google</b>, com 34 avaliações de clientes</li>
       </ul>
+      </div>
       <p class="sign">Rei da Pizza… sempre com você.</p>
       <div class="block-cta cta-pair story-cta">
         <a class="cta js-wa" href="https://wa.me/5598991325244" data-msg="Olá, Rei da Pizza! Vim pelo site e quero fazer um pedido."><svg><use href="#wa"/></svg> Pedir no WhatsApp</a>
@@ -635,6 +700,7 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
         <figcaption class="who"><b>Abreu Junior</b> · avaliação no Google, nota 5 para a comida</figcaption>
       </figure>
     </div>
+    <span class="deslize so-celular" aria-hidden="true">Deslize para ver mais →</span>
     <p class="src center">Trechos de avaliações públicas, com pequenos ajustes de ortografia. <a href="https://www.google.com/maps/search/?api=1&amp;query=Rei%20da%20Pizza%20Av.%20Tales%20Neto%2036%20Jo%C3%A3o%20de%20Deus%20S%C3%A3o%20Lu%C3%ADs" target="_blank" rel="noopener">Ver todas no Google</a></p>
     <div class="block-cta">
       <a class="cta js-wa" href="https://wa.me/5598991325244" data-msg="Olá, Rei da Pizza! Vim pelo site e quero fazer um pedido."><svg><use href="#wa"/></svg> Pedir no WhatsApp</a>
@@ -687,7 +753,8 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
           <tr data-d="1"><td>Segunda</td><td>Fechado</td></tr>
         </table>
         <p class="addr">📍 Av. Tales Neto, 36 · João de Deus · São Luís - MA · CEP 65057-470<br>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rei%20da%20Pizza%20Av.%20Tales%20Neto%2036%20Jo%C3%A3o%20de%20Deus%20S%C3%A3o%20Lu%C3%ADs" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+        <a class="so-computador" href="https://www.google.com/maps/search/?api=1&amp;query=Rei%20da%20Pizza%20Av.%20Tales%20Neto%2036%20Jo%C3%A3o%20de%20Deus%20S%C3%A3o%20Lu%C3%ADs" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <a class="btn-mapa so-celular" href="https://www.google.com/maps/search/?api=1&amp;query=Rei%20da%20Pizza%20Av.%20Tales%20Neto%2036%20Jo%C3%A3o%20de%20Deus%20S%C3%A3o%20Lu%C3%ADs" target="_blank" rel="noopener">📍 Ver no mapa e traçar rota</a></p>
       </div>
     </div>
     <div class="map">
@@ -740,6 +807,34 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
     navUl.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
     more.addEventListener('click',function(){navUl.scrollBy({left:navUl.clientWidth*0.7,behavior:'smooth'});});
   }
+
+  // ===== Versão enxuta no celular =====
+  var celular=window.matchMedia('(max-width:759px)');
+  // Sobre nós: "Ler mais"
+  var lerMais=document.querySelector('.ler-mais');
+  if(lerMais){lerMais.addEventListener('click',function(){document.querySelector('.story').classList.add('aberto');lerMais.setAttribute('aria-expanded','true');});}
+  // Cardápio em sanfona: no celular só a primeira categoria começa aberta
+  var cards=document.querySelectorAll('#cardapio .card');
+  function montarSanfona(){
+    cards.forEach(function(c,i){
+      var head=c.querySelector('.head');
+      if(celular.matches){
+        c.classList.toggle('fechado',i!==0);
+        head.setAttribute('role','button');head.setAttribute('tabindex','0');
+        head.setAttribute('aria-expanded',i===0?'true':'false');
+      }else{
+        c.classList.remove('fechado');head.removeAttribute('role');head.removeAttribute('tabindex');head.removeAttribute('aria-expanded');
+      }
+    });
+  }
+  cards.forEach(function(c){
+    var head=c.querySelector('.head');
+    function alternar(){if(!celular.matches)return;var fechou=c.classList.toggle('fechado');head.setAttribute('aria-expanded',fechou?'false':'true');}
+    head.addEventListener('click',alternar);
+    head.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();alternar();}});
+  });
+  montarSanfona();
+  if(celular.addEventListener)celular.addEventListener('change',montarSanfona);else if(celular.addListener)celular.addListener(montarSanfona);
 
   // Botão flutuante aparece depois do topo
   // Botões flutuantes (WhatsApp e voltar ao topo) aparecem depois do topo
