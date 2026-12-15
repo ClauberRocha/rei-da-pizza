@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cardápio completo | Rei da Pizza · João de Deus, São Luís</title>
-<meta name="description" content="Cardápio do Rei da Pizza com preços de todas as pizzas (individual, média, grande e meio a meio), bordas, Pizza Trem, calzones e bebidas. Delivery no João de Deus, São Luís - MA.">
+<meta name="description" content="Cardápio do Rei da Pizza com preços atualizados de todas as pizzas (individual, média, grande e meio a meio), bordas, Pizza Trem, calzones e bebidas. Monte seu pedido e envie pelo WhatsApp. Delivery no João de Deus, São Luís - MA.">
 <meta name="theme-color" content="#B3191C">
 <link rel="canonical" href="https://clauberrocha.github.io/rei-da-pizza/cardapio.html">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="claude:search" content="Cardápio virtual da pizzaria Rei da Pizza, com fotos, nomes e preços de pizzas, calzones e bebidas. O cliente navega por categorias, alterna entre preço de pizza inteira e de meia pizza e busca sabores. Visual vermelho e amarelo, pensado para celular, como um menu digital de delivery.">
+<meta name="claude:search" content="Cardápio virtual da pizzaria Rei da Pizza, com fotos, nomes e preços de pizzas, calzones e bebidas. O cliente navega por categorias, monta a pizza, adiciona itens à sacola e envia o pedido pelo WhatsApp. Visual vermelho e amarelo, pensado para celular, como um menu digital de delivery.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://delivery2.yooga.com.br" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 /* Cores e tema alinhados ao site principal (sempre claro) */
-:root{color-scheme:light;--red:#B3191C;--red2:light-dark(#a00d24,#5a0812);--gold:#F5B21B;--bg:light-dark(#fff,#151012);--card:light-dark(#fff,#211a1c);--soft:light-dark(#fbf3f1,#1d1618);--ink:light-dark(#1d1410,#f6eeeb);--mute:light-dark(#6b5d58,#b9aaa5);--line:light-dark(#eadfdb,#3a2e30)}
+:root{color-scheme:light;--red:#B3191C;--red2:light-dark(#a00d24,#5a0812);--gold:#F5B21B;--bg:light-dark(#fff,#151012);--card:light-dark(#fff,#211a1c);--soft:light-dark(#fbf3f1,#1d1618);--ink:light-dark(#1d1410,#f6eeeb);--mute:light-dark(#6b5d58,#b9aaa5);--line:light-dark(#eadfdb,#3a2e30);--wa:#1FA855}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -23,8 +24,10 @@ h1,h2,h3{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;line-heig
 h2{font-size:clamp(30px,5vw,42px)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 .scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--gold);color:#1d1410;font-weight:800;text-decoration:none}
-.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--gold);color:#1d1410;font:800 16px "Nunito Sans",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <!-- Medição (mesmos IDs do site principal) -->
@@ -44,20 +47,22 @@ window.REI_MEDICAO={ga4:'G-CTVVV65G92',clarity:'zt2x02aadg'};
 .sitebar a{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .sitebar img{width:40px;height:40px}
 .sitebar .voltar{font-size:14px;opacity:.9}
-/* Botão flutuante do WhatsApp */
+/* Botão flutuante do WhatsApp (some quando a sacola tem itens) */
 .float{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 20px 14px 16px;box-shadow:0 12px 28px rgba(0,0,0,.28)}
 .float svg{width:26px;height:26px}
 @media(max-width:420px){.float span{display:none}.float{padding:15px}}
+body.hascart .float{display:none}
 footer .priv{display:block;margin-top:10px;font-size:13px;opacity:.8}
 footer .priv a{color:#fff}
 footer{padding-bottom:110px}
-/* Botão voltar ao topo (igual ao da página inicial), empilhado acima do WhatsApp */
+/* Botão voltar ao topo, empilhado acima do WhatsApp/sacola */
 .totop{position:fixed;right:16px;bottom:86px;z-index:50;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:#2A1A12;color:#FFD86B;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(20px);transition:opacity .3s,transform .3s}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{background:#7E0F12}
 .totop:focus-visible{outline:3px solid #F5B21B;outline-offset:3px}
 .totop svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:420px){.totop{right:19px;bottom:88px}}
+body.hascart .totop{bottom:96px}
 /* Efeito ao passar o mouse nas imagens (só em computador, com mouse) */
 .card,.hero figure img,.big img{transition:transform .3s ease,box-shadow .3s ease}
 .card .ph{overflow:hidden}
@@ -84,6 +89,7 @@ footer{padding-bottom:110px}
 .hero p{margin:0 0 20px;font-size:18px;opacity:.92;max-width:34ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .chips span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.chips .aberto{background:#1FA855}.chips .fechado{background:#2A1A12}
 .hero figure{margin:0;position:relative;aspect-ratio:1}
 .hero figure img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .hero figure b{position:absolute;right:2%;bottom:8%;background:var(--gold);color:#1d1410;border-radius:50%;width:112px;height:112px;display:grid;place-content:center;text-align:center;font:800 13px/1.15 "Nunito Sans",sans-serif;transform:rotate(-8deg)}
@@ -96,10 +102,10 @@ footer{padding-bottom:110px}
       <svg class="crown" viewBox="0 0 54 34" aria-hidden="true"><path fill="currentColor" d="M2 8l12 10L27 0l13 18L52 8l-5 26H7z"/></svg>
       <h1>Rei da Pizza</h1>
       <p>Pizzas, calzones e bebidas com entrega em João de Deus, São Luís.</p>
-      <div class="chips"><span>Entrega em 30 a 70 min</span><span>Pedido mínimo R$ 10,00</span><span>17 sabores</span></div>
-      <a class="btn" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener">Fazer meu pedido</a>
+      <div class="chips" id="chips"><span id="ch-loja" hidden></span><span id="ch-prazo">Entrega em 30 a 70 min</span><span id="ch-min">Pedido mínimo R$ 10,00</span><span id="ch-sab">17 sabores</span></div>
+      <a class="btn" href="#pizzas">Montar meu pedido</a>
     </div>
-    <figure><img src="img/cardapio/pizza-media-1sabor.webp" alt="Pizza média fatiada"><b>a partir de<strong>R$ 20</strong></b></figure>
+    <figure><img src="img/cardapio/pizza-media-1sabor.webp" alt="Pizza média fatiada"><b>a partir de<strong id="hero-min">R$ 20</strong></b></figure>
   </div>
 </header>
 
@@ -132,10 +138,17 @@ section{padding-block:48px}
 :root[data-theme=dark] .price{color:var(--gold)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--gold)}}
 .price small{font-size:13px;color:var(--mute);font-weight:700;margin-right:4px}
+/* Botões de pedido nos cards */
+.act{margin-top:10px}
+.add{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font:800 15px "Nunito Sans",sans-serif;cursor:pointer}
+.add.ghost{background:transparent;color:var(--red)}
+.step{display:flex;align-items:center;justify-content:space-between;gap:8px;border:2px solid var(--red);border-radius:999px;padding:3px}
+.step button{width:40px;height:40px;border-radius:50%;border:0;background:var(--red);color:#fff;font:800 22px/1 "Nunito Sans",sans-serif;cursor:pointer;display:grid;place-items:center}
+.step output{font-weight:800;font-size:17px}
 </style>
 <section id="pizzas"><div class="wrap">
   <h2>Pizzas</h2>
-  <p class="lead">Três tamanhos, com 1 ou 2 sabores. O preço final depende do sabor escolhido: veja a tabela logo abaixo.</p>
+  <p class="lead">Três tamanhos, com 1 ou 2 sabores. Toque em <strong>Montar pizza</strong> para escolher sabor, borda e adicionais.</p>
   <div class="grid" id="sizes"></div>
 </div></section>
 
@@ -147,15 +160,18 @@ section{padding-block:48px}
 .seg button[aria-pressed=true]{background:var(--red);color:#fff}
 .search{flex:1 1 220px;min-height:48px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font:16px "Nunito Sans",sans-serif;background:var(--card);color:var(--ink)}
 .note{font-size:14px;color:var(--mute);margin:0 0 14px}
+.fonte{font-size:13px;color:var(--mute);margin:-6px 0 14px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mute);font-weight:800;background:var(--card)}
 td.n,th.n{text-align:right;white-space:nowrap;font-weight:800}
 td b{display:block;font-size:17px}
 td span{font-size:14px;color:var(--mute)}
-.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--gold);color:#1d1410;vertical-align:2px}
+.tag{display:inline-block;font-size:12px;font-weight:800;font-style:normal;border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--gold);color:#1d1410;vertical-align:2px}
 .grp td{background:var(--soft);font-weight:800;color:var(--red);font-size:14px}
 :root[data-theme=dark] .grp td{color:var(--gold)}
+.pedir{display:inline-flex;align-items:center;margin-top:8px;min-height:36px;padding:0 14px;border-radius:999px;border:2px solid var(--red);background:transparent;color:var(--red);font:800 14px "Nunito Sans",sans-serif;cursor:pointer}
+.pedir:hover{background:var(--red);color:#fff}
 #empty{display:none;padding:16px;color:var(--mute)}
 </style>
 <section id="sabores"><div class="wrap">
@@ -163,12 +179,13 @@ td span{font-size:14px;color:var(--mute)}
   <p class="lead">Todos os sabores levam molho pomodoro e orégano, exceto os doces.</p>
   <div class="tools">
     <div class="seg" role="group" aria-label="Tipo de preço">
-      <button id="b1" aria-pressed="true">Pizza inteira</button>
-      <button id="b2" aria-pressed="false">Meia (2 sabores)</button>
+      <button id="b1" type="button" aria-pressed="true">Pizza inteira</button>
+      <button id="b2" type="button" aria-pressed="false">Meia (2 sabores)</button>
     </div>
     <input class="search" id="q" type="search" placeholder="Buscar sabor ou ingrediente" aria-label="Buscar sabor ou ingrediente">
   </div>
   <p class="note" id="hint">Preço da pizza com 1 sabor.</p>
+  <p class="fonte" id="fonte" aria-live="polite">Carregando preços atualizados…</p>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Sabor</th><th class="n">Individual</th><th class="n">Média</th><th class="n">Grande</th></tr></thead>
     <tbody id="flav"></tbody>
@@ -185,8 +202,9 @@ td span{font-size:14px;color:var(--mute)}
   <p class="lead">Toda pizza é de massa italiana. Escolha a borda e até 5 adicionais. Valores somados ao preço da pizza.</p>
   <div class="two">
     <div><h3>Bordas</h3><div class="scroll"><table><thead><tr><th>Borda</th><th class="n">Indiv.</th><th class="n">Média</th><th class="n">Grande</th><th class="n">Trem</th></tr></thead><tbody id="bord"></tbody></table></div>
-    <p class="note" style="margin-top:10px">Na pizza individual de 2 sabores, a borda de cheddar sai por + R$ 5,00.</p></div>
-    <div><h3>Adicionais</h3><div class="scroll"><table><thead><tr><th>Adicional</th><th class="n">Indiv. e média</th><th class="n">Grande</th><th class="n">Trem</th></tr></thead><tbody id="add"></tbody></table></div></div>
+    <p class="note" id="bord-note" style="margin-top:10px"></p></div>
+    <div><h3>Adicionais</h3><div class="scroll"><table><thead><tr><th>Adicional</th><th class="n">Indiv.</th><th class="n">Média</th><th class="n">Grande</th><th class="n">Trem</th></tr></thead><tbody id="add"></tbody></table></div>
+    <p class="note" id="add-note" style="margin-top:10px"></p></div>
   </div>
 </div></section>
 
@@ -202,10 +220,10 @@ td span{font-size:14px;color:var(--mute)}
   <img src="img/cardapio/pizza-trem.webp" alt="Pizza Trem retangular com quatro sabores" loading="lazy" width="391" height="196">
   <div>
     <h2>Pizza Trem</h2>
-    <p>32 pedaços e até 4 sabores. Feita para reunião de trabalho ou confraternização com família e amigos.</p>
+    <p>32 pedaços e até <span id="trem-max">4</span> sabores. Feita para reunião de trabalho ou confraternização com família e amigos.</p>
     <p>Todos os sabores do cardápio, no mesmo preço.</p>
-    <div class="p">R$ 130,00</div>
-    <a class="btn" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener">Pedir a Pizza Trem</a>
+    <div class="p" id="trem-p">R$ 130,00</div>
+    <button class="btn" type="button" data-montar="trem">Montar a Pizza Trem</button>
   </div>
 </div></section>
 
@@ -227,70 +245,550 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;
 footer h2{font-size:34px}footer p{margin:6px 0 0;opacity:.85;font-size:14px}
 </style>
 <footer><div class="wrap">
-  <div><h2>Rei da Pizza</h2><p>João de Deus, São Luís. Preços conforme o cardápio online em 15/12/2026, sujeitos a alteração.</p><p class="priv">Usamos Google Analytics e Microsoft Clarity para medir visitas. <a href="privacidade.html">Aviso de Privacidade</a></p></div>
-  <a class="btn" href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener">Fazer meu pedido</a>
+  <div><h2>Rei da Pizza</h2><p>João de Deus, São Luís. <span id="foot-fonte">Preços conforme o cardápio online, sujeitos a alteração.</span></p><p class="priv">Usamos Google Analytics e Microsoft Clarity para medir visitas. <a href="privacidade.html">Aviso de Privacidade</a></p></div>
+  <a class="btn" href="#pizzas">Montar meu pedido</a>
 </div></footer>
 
+<!-- ===== Sacola: barra fixa, montagem da pizza e finalização ===== -->
+<style>
+.cartbar{position:fixed;left:16px;right:84px;bottom:16px;z-index:49;max-width:520px;margin-inline:auto;display:none;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 10px 8px 20px;border:0;border-radius:999px;background:var(--red);color:#fff;font:800 16px "Nunito Sans",sans-serif;box-shadow:0 14px 30px rgba(126,15,18,.4);cursor:pointer;text-align:left}
+body.hascart .cartbar{display:flex}
+.cartbar .cnt{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:var(--gold);color:#1d1410;margin-right:8px;font-size:14px}
+.cartbar .go{background:#fff;color:var(--red);border-radius:999px;padding:9px 16px;white-space:nowrap}
+@media(max-width:420px){.cartbar{left:12px;right:80px}.cartbar .go{padding:9px 12px}}
+.toast{position:fixed;left:50%;bottom:90px;z-index:60;transform:translate(-50%,20px);background:#2A1A12;color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+dialog.sheet{border:0;padding:0;width:min(560px,100%);max-height:min(92vh,900px);border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog.sheet[open]{display:flex;flex-direction:column;overflow:hidden}
+dialog.sheet::backdrop{background:rgba(29,20,16,.6)}
+@media(max-width:600px){dialog.sheet{margin:auto 0 0;width:100%;max-width:100%;max-height:92dvh;border-radius:22px 22px 0 0}}
+html.lock{overflow:hidden}
+.sh-in{display:flex;flex-direction:column;min-height:0;flex:1}
+.sh-h{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.sh-h h2{font-size:28px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font:800 26px/1 "Nunito Sans",sans-serif;cursor:pointer}
+.sh-b{overflow-y:auto;padding:6px 18px 18px;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+.sh-f{flex:none;padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+fieldset{border:0;margin:14px 0 0;padding:0}
+legend{font:22px/1.1 "Lilita One",sans-serif;margin-bottom:8px;padding:0}
+legend small{font:700 14px "Nunito Sans",sans-serif;color:var(--mute)}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.chipset label{position:relative;flex:1 1 calc(50% - 8px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:6px 10px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-weight:800;line-height:1.2}
+.chipset label small{font-weight:700;color:var(--mute);font-size:13px}
+.chipset input{position:absolute;opacity:0;pointer-events:none}
+.chipset label:has(input:checked){border-color:var(--red);background:var(--soft);color:var(--red)}
+.chipset label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.opts{display:grid;gap:6px}
+.opts h4{margin:10px 0 2px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:50px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--card)}
+.opt input{width:22px;height:22px;flex:none;accent-color:var(--red);margin:0}
+.opt .t{flex:1;line-height:1.25}
+.opt .t b{display:block}
+.opt .t span{font-size:13px;color:var(--mute)}
+.opt .v{font-weight:800;white-space:nowrap;font-size:15px}
+.opt:has(input:checked){border-color:var(--red);background:var(--soft)}
+.opt:has(input:disabled){opacity:.45;cursor:not-allowed}
+.opt.qa{cursor:default}
+.opt.qa.on{border-color:var(--red);background:var(--soft)}
+.opt .step{flex:none;width:112px;padding:2px}
+.opt .step button{width:34px;height:34px;font-size:20px}
+.opt .step button:disabled{opacity:.35;cursor:not-allowed}
+.opt.qa .v{min-width:76px;text-align:right}
+.fld{display:block;margin-top:14px;font-weight:800}
+.fld input,.fld textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:16px "Nunito Sans",sans-serif;resize:vertical}
+.fld small{font-weight:700;color:var(--mute)}
+.frow{display:flex;align-items:center;gap:12px}
+.frow .step{flex:none;width:124px}
+.frow .btn{flex:1;white-space:nowrap;padding:0 16px}
+.wide{width:100%}
+.msg{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--red);min-height:1em}
+.msg:empty{display:none}
+.lst{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.lst li{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card)}
+.lst .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.lst .top b{font-size:16px}
+.lst .top strong{white-space:nowrap}
+.lst p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.lst .ctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.lst .step{width:130px}
+.lst .step button{width:34px;height:34px;font-size:20px}
+.rm{border:0;background:none;color:var(--red);font:800 14px "Nunito Sans",sans-serif;cursor:pointer;text-decoration:underline;min-height:40px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line);font-size:18px;font-weight:800}
+.tot strong{font:28px/1 "Lilita One",sans-serif;color:var(--red)}
+.aviso{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#FFF4D6;color:#5a3d00;font-size:14px}
+.aviso:empty{display:none}
+.vazio{padding:24px 0;text-align:center;color:var(--mute)}
+.alt{font-size:14px;color:var(--mute);margin:16px 0 0}
+.alt a{color:var(--red);font-weight:800}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.sec{background:transparent;color:var(--red);border:2px solid var(--red);margin-top:10px}
+.lnk{display:block;margin:8px auto 0;border:0;background:none;color:var(--mute);font:700 14px "Nunito Sans",sans-serif;text-decoration:underline;cursor:pointer;min-height:40px}
+</style>
+
+<button class="cartbar" id="cartbar" type="button" aria-haspopup="dialog">
+  <span><span class="cnt" id="cb-n">0</span><span id="cb-t">R$ 0,00</span></span>
+  <span class="go">Ver sacola</span>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="sheet" id="mont" aria-labelledby="mont-t">
+  <form class="sh-in" id="mont-f" novalidate>
+    <div class="sh-h"><h2 id="mont-t">Monte sua pizza</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></div>
+    <div class="sh-b">
+      <fieldset><legend>Tamanho</legend><div class="chipset" id="m-size"></div></fieldset>
+      <fieldset id="m-nwrap"><legend>Quantos sabores?</legend><div class="chipset" id="m-n"></div></fieldset>
+      <fieldset><legend id="m-fl-l">Sabor</legend><div class="opts" id="m-fl"></div></fieldset>
+      <fieldset><legend>Borda</legend><div class="opts" id="m-b"></div></fieldset>
+      <fieldset><legend>Adicionais <small id="m-a-l">(opcional, até 5 no total)</small></legend><div class="opts" id="m-a"></div></fieldset>
+      <label class="fld">Observação <small>(opcional)</small><textarea id="m-obs" rows="2" maxlength="140" placeholder="Ex.: sem cebola"></textarea></label>
+    </div>
+    <div class="sh-f">
+      <div class="frow">
+        <div class="step"><button type="button" id="m-menos" aria-label="Diminuir quantidade">−</button><output id="m-qty" aria-live="polite">1</output><button type="button" id="m-mais" aria-label="Aumentar quantidade">+</button></div>
+        <button class="btn" type="submit" id="m-ok">Adicionar</button>
+      </div>
+      <p class="msg" id="m-msg" aria-live="polite"></p>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="sac" aria-labelledby="sac-t">
+  <form class="sh-in" id="sac-f" novalidate>
+    <div class="sh-h"><h2 id="sac-t">Sua sacola</h2><button type="button" class="x" data-close aria-label="Fechar">×</button></div>
+    <div class="sh-b">
+      <ul class="lst" id="s-list"></ul>
+      <div id="s-cheia">
+        <div class="tot"><span>Subtotal</span><strong id="s-sub">R$ 0,00</strong></div>
+        <p class="aviso"><strong>Valores sujeitos a confirmação.</strong> A taxa de entrega é informada pelo atendente, conforme o seu endereço.</p>
+        <p class="aviso" id="s-loja"></p>
+        <label class="fld">Seu nome<input id="c-nome" autocomplete="name" maxlength="60" required></label>
+        <fieldset><legend>Como quer receber?</legend><div class="chipset" id="c-tipo">
+          <label><input type="radio" name="tipo" value="entrega" checked>Entrega</label>
+          <label id="c-ret"><input type="radio" name="tipo" value="retirada">Retirar no local</label>
+        </div></fieldset>
+        <div id="c-endw">
+          <label class="fld">Endereço<input id="c-end" autocomplete="street-address" maxlength="140" placeholder="Rua, número e bairro"></label>
+          <label class="fld">Ponto de referência <small>(opcional)</small><input id="c-ref" maxlength="100"></label>
+        </div>
+        <fieldset><legend>Forma de pagamento</legend><div class="chipset" id="c-pag">
+          <label><input type="radio" name="pag" value="Pix" checked>Pix</label>
+          <label><input type="radio" name="pag" value="Cartão">Cartão</label>
+          <label><input type="radio" name="pag" value="Dinheiro">Dinheiro</label>
+        </div></fieldset>
+        <div id="c-trocow" hidden><label class="fld">Troco para quanto? <small>(opcional)</small><input id="c-troco" inputmode="decimal" maxlength="10" placeholder="Ex.: 100"></label></div>
+        <label class="fld">Observações do pedido <small>(opcional)</small><textarea id="c-obs" rows="2" maxlength="200"></textarea></label>
+        <p class="alt">Prefere pagar online? <a href="https://delivery.yooga.app/rei-da-pizza/tabs/home" target="_blank" rel="noopener">Peça pelo app de delivery</a>.<br><strong>Atenção:</strong> os itens desta sacola não passam para o app. Lá, o pedido deverá ser feito novamente.</p>
+      </div>
+    </div>
+    <div class="sh-f" id="s-foot">
+      <button class="btn wa wide" type="submit" id="s-env">Enviar pedido pelo WhatsApp</button>
+      <p class="msg" id="s-msg" aria-live="polite"></p>
+      <button class="btn sec wide" type="button" data-close>Continuar comprando</button>
+      <button class="lnk" type="button" id="s-limpa">Esvaziar sacola</button>
+    </div>
+  </form>
+</dialog>
+
 <script>
-{
-const R=v=>'R$ '+v.toFixed(2).replace('.',',');
-const card=(img,t,d,p,pre,dark)=>`<article class="card"><div class="ph${dark?' dark':''}"><img src="${img}" alt="${t}" loading="lazy" decoding="async"></div><div class="tx"><h3>${t}</h3>${d?`<p>${d}</p>`:''}<div class="price">${pre?`<small>${pre}</small>`:''}${R(p)}</div></div></article>`;
-const IMG={ind1:'img/cardapio/pizza-individual-1sabor.webp',media1:'img/cardapio/pizza-media-1sabor.webp',grande1:'img/cardapio/pizza-grande-1sabor.webp',ind2:'img/cardapio/pizza-individual-2sabores.webp',media2:'img/cardapio/pizza-media-2sabores.webp',grande2:'img/cardapio/pizza-grande-2sabores.webp'};
-document.getElementById('sizes').innerHTML=[
- [IMG.ind1,'Individual','4 fatias · 1 ou 2 sabores',20],
- [IMG.media2,'Média','6 fatias · 1 ou 2 sabores',26],
- [IMG.grande2,'Grande','8 fatias · 1 ou 2 sabores',42]
-].map(s=>card(s[0],s[1],s[2],s[3],'a partir de',1)).join('');
+(function(){
+'use strict';
+/* ===================== Configuração ===================== */
+const YOOGA='https://delivery2.yooga.com.br/v2/stores/rei-da-pizza'; // mesma fonte que o app de delivery usa
+const WHATS='5598991325244';
+const DATA_COPIA='15/12/2026'; // data dos preços da cópia de segurança abaixo
 
-const P={T:[20,26,42],E:[23,30,50],X:[28,36,56]};
-const G=[
- ['T','Tradicionais',[
-  ['Muçarela','Muçarela e azeitona'],['Marguerita','Muçarela, tomate e manjericão'],['Napolitana','Muçarela, presunto e tomate'],['Requeijão','Muçarela, requeijão cremoso e parmesão'],['Romeu e Julieta','Muçarela e goiabada cremosa',1]]],
- ['E','Especiais',[
-  ['4 Queijos','Muçarela, coalho, cheddar original e parmesão'],['Americana','Muçarela, bacon, milho verde e ovos'],['Bacon','Muçarela e bacon'],['Caipira','Muçarela, frango, milho verde e bacon'],['Frango com Requeijão','Muçarela, frango, tomate, cebola, requeijão cremoso e azeitona'],['Hot Dog','Muçarela, salsicha, tomate, azeitona e batata palha'],['Siciliana','Muçarela, bacon, champignon e azeitona'],['Strogonoff de Frango','Muçarela, strogonoff de frango, champignon e batata palha'],['Tarantela','Muçarela, presunto, bacon, pimentão, palmito, milho verde e ovos'],['Chocolate','Chocolate ao leite, chocolate branco e cereja',1]]],
- ['X','Premium',[
-  ['Frango com Requeijão Original','Muçarela, frango, tomate, cebola, requeijão original e azeitona'],['Lombo','Muçarela, lombo canadense, cebola e azeitona']]]
-];
-let half=false;
-const tb=document.getElementById('flav'),q=document.getElementById('q'),b1=document.getElementById('b1'),b2=document.getElementById('b2');
-const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function draw(){
-  const f=norm(q.value.trim());let n=0;
-  tb.innerHTML=G.map(([k,name,list])=>{
-    const rows=list.filter(x=>!f||norm(x[0]+' '+x[1]).includes(f));n+=rows.length;
-    if(!rows.length)return'';
-    const pr=P[k].map(v=>R(half?v/2:v));
-    return `<tr class="grp"><td colspan="4">${name}</td></tr>`+rows.map(x=>`<tr><td><b>${x[0]}${x[2]?'<i class="tag">doce</i>':''}</b><span>${x[1]}</span></td>${pr.map(p=>`<td class="n">${p}</td>`).join('')}</tr>`).join('');
-  }).join('');
-  document.getElementById('empty').style.display=n?'none':'block';
-  document.getElementById('hint').textContent=half?'Preço de cada metade. Na pizza de 2 sabores, some as duas metades: Muçarela + Bacon grande = R$ 21,00 + R$ 25,00 = R$ 46,00.':'Preço da pizza com 1 sabor.';
+/* ===================== Utilidades ===================== */
+const $=s=>document.querySelector(s);
+const R=v=>'R$ '+(Math.round(v*100)/100).toFixed(2).replace('.',',');
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+/* Chave estável para casar o mesmo sabor/borda entre tamanhos e entre a API e a cópia de segurança */
+const key=s=>norm(s).replace(/cremos[oa]/g,' ').replace(/\bc\/\s*/g,' ').replace(/\b(com|de)\b/g,' ').replace(/[^a-z0-9]/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const track=(ev,p)=>{try{window.dataLayer.push(Object.assign({event:ev},p||{}));if(window.REI_MEDICAO.ga4)gtag('event',ev,p||{});if(window.clarity)clarity('event',ev);}catch(e){}};
+
+/* ===================== Montagem do modelo do cardápio ===================== */
+const NOMES={frangorequeijao:'Frango com Requeijão',frangorequeijaooriginal:'Frango com Requeijão Original',strogonofffrango:'Strogonoff de Frango',requeijao:'Requeijão'};
+const TAM={ind:{n:'Individual',f:4,img:'img/cardapio/pizza-individual-1sabor.webp'},med:{n:'Média',f:6,img:'img/cardapio/pizza-media-2sabores.webp'},gra:{n:'Grande',f:8,img:'img/cardapio/pizza-grande-2sabores.webp'}};
+const ITEM={ // imagens locais e nomes amigáveis por id do produto no Yooga
+ 329609:['img/cardapio/calzone-frango.webp'],6854611:['img/cardapio/calzone-frango.webp'],329610:['img/cardapio/calzone-presunto.webp'],6854612:['img/cardapio/calzone-presunto.webp'],
+ 329615:['img/cardapio/coca-cola-lata.webp','Coca-Cola lata','350 ml'],7242174:['img/cardapio/coca-cola-zero-lata.webp','Coca-Cola Zero lata','350 ml'],2759362:['img/cardapio/fanta-uva-lata.webp','Fanta Uva lata','350 ml'],329618:['img/cardapio/guarana-lata.webp','Guaraná Antarctica lata','350 ml'],1241339:['img/cardapio/coca-cola-1l.webp','Coca-Cola 1 litro','Garrafa'],1241338:['img/cardapio/guarana-1l.webp','Guaraná Antarctica 1 litro','Garrafa']
+};
+const clean=s=>String(s||'').replace(/\s+I\s*$/,'').replace(/\s+/g,' ').trim();
+function lista(parts){parts=parts.filter(Boolean);return parts.length<2?parts.join(''):parts.slice(0,-1).join(', ')+' e '+parts[parts.length-1];}
+function lerSabor(raw){
+  const m=String(raw).match(/^([^(]*)\(([^)]*)\)/);
+  const nome=clean(m?m[1]:raw), k=key(nome), bruto=m?m[2]:'';
+  let d=bruto.replace(/molho pomodoro,?\s*/i,'').replace(/,?\s*e?\s*or[eé]gano\s*$/i,'').replace(/strogonoff\/frango/i,'strogonoff de frango');
+  const partes=d.split(/\s*,\s*|\s+e\s+/).map(x=>x.trim()).filter(Boolean).map((x,i)=>i?x.toLowerCase():cap(x.toLowerCase()));
+  return {k,n:NOMES[k]||nome,d:lista(partes),doce:!!bruto&&!/pomodoro/i.test(bruto)};
 }
-const set=h=>{half=h;b1.setAttribute('aria-pressed',!h);b2.setAttribute('aria-pressed',h);draw()};
-b1.onclick=()=>set(false);b2.onclick=()=>set(true);q.oninput=draw;draw();
+function nomeOpcao(raw,tipo){
+  let s=clean(raw);
+  if(tipo==='b'){ if(/s\/\s*borda|sem borda/i.test(s)) return 'Sem borda'; s=s.replace(/^.*borda\s*/i,''); }
+  else s=s.replace(/\s*extra\s*/i,' ').trim();
+  return cap(s.toLowerCase());
+}
+function lerAPI(cats,loja){
+  if(!Array.isArray(cats)) throw new Error('formato');
+  const cat=re=>cats.find(c=>re.test(norm(c.name)));
+  const c1=cat(/1 sabor/),c2=cat(/2 sabores/),cg=cat(/gigante|trem/),cc=cat(/calzone/),cb=cat(/bebida/);
+  if(!c1||!c2) throw new Error('categorias de pizza não encontradas');
+  const tamDe=n=>/individual/.test(n)?'ind':/media/.test(n)?'med':/grande/.test(n)?'gra':null;
+  const esc1=(it,re)=>(it.choices||[]).find(ch=>re.test(norm(ch.name)));
+  const flv=new Map();
+  function parte(it){
+    const b=esc1(it,/massa|borda/),f=esc1(it,/sabor/),a=esc1(it,/complement|adicion/);
+    if(!f||!b) throw new Error('item sem sabores/bordas: '+it.name);
+    const fl={};
+    f.options.forEach(o=>{const s=lerSabor(o.name);if(!flv.has(s.k))flv.set(s.k,s);fl[s.k]=+o.price||0;});
+    const op=(ch,t)=>ch?ch.options.map(o=>{const n=nomeOpcao(o.name,t);return {k:key(n),n,p:+o.price||0}}):[];
+    return {fl,b:op(b,'b'),a:op(a,'a'),max:+f.max||1,amax:a?(+a.max||5):0,base:+(it.promotional_price!=null?it.promotional_price:it.price)||0,id:it.id};
+  }
+  const sz={};
+  [[c1,'one'],[c2,'two']].forEach(([c,q])=>c.items.forEach(it=>{const t=tamDe(norm(it.name));if(t){sz[t]=sz[t]||{};sz[t][q]=parte(it);const f=parseInt(it.description);if(f)sz[t].f=f;}}));
+  ['ind','med','gra'].forEach(t=>{if(!sz[t]||!sz[t].one||!sz[t].two) throw new Error('tamanho ausente: '+t);});
+  let trem=null;
+  if(cg&&cg.items[0]){const it=cg.items[0];trem=parte(it);trem.n='Pizza Trem';trem.f=parseInt((it.name.match(/\d+/)||[])[0])||32;}
+  const simples=c=>c?c.items.filter(i=>!(i.choices||[]).length).map(i=>{const x=ITEM[i.id]||[];return {id:String(i.id),n:x[1]||clean(i.name),d:x[2]||clean(i.description||''),p:+(i.promotional_price!=null?i.promotional_price:i.price)||0,img:x[0]||i.img}}):[];
+  return {flv:[...flv.values()],sz,trem,calz:simples(cc),beb:simples(cb),loja:loja||null,vivo:true};
+}
+/* Cópia de segurança: usada se o cardápio online não responder */
+function copia(){
+  const F=[['Requeijão','Muçarela, requeijão cremoso e parmesão',0],['Marguerita','Muçarela, tomate e manjericão',0],['Muçarela','Muçarela e azeitona',0],['Napolitana','Muçarela, presunto e tomate',0],['Romeu e Julieta','Muçarela e goiabada cremosa',0,1],['Chocolate','Chocolate ao leite, chocolate branco e cereja',1,1],['4 Queijos','Muçarela, coalho, cheddar original e parmesão',1],['Americana','Muçarela, bacon, milho verde e ovos',1],['Bacon','Muçarela e bacon',1],['Caipira','Muçarela, frango, milho verde e bacon',1],['Frango com Requeijão','Muçarela, frango, tomate, cebola, requeijão cremoso e azeitona',1],['Frango com Requeijão Original','Muçarela, frango, tomate, cebola, requeijão original e azeitona',2],['Hot Dog','Muçarela, salsicha, tomate, azeitona e batata palha',1],['Lombo','Muçarela, lombo canadense, cebola e azeitona',2],['Siciliana','Muçarela, bacon, champignon e azeitona',1],['Strogonoff de Frango','Muçarela, strogonoff de frango, champignon e batata palha',1],['Tarantela','Muçarela, presunto, bacon, pimentão, palmito, milho verde e ovos',1]];
+  const flv=F.map(f=>({k:key(f[0]),n:f[0],d:f[1],doce:!!f[3]}));
+  const um={ind:[20,23,28],med:[26,30,36],gra:[42,50,56]},meia={ind:[10,11.5,14],med:[13,15,18],gra:[21,25,28]};
+  const BN=['Sem borda','Requeijão cremoso','Cheddar','Requeijão original','Cheddar original'],AN=['Bacon','Requeijão cremoso','Cheddar cremoso','Ovo','Molho caseiro','Requeijão original','Cheddar original'];
+  const L=(ns,ps)=>ns.map((n,i)=>({k:key(n),n,p:ps[i]}));
+  const b1={ind:[0,0,7,10,12],med:[0,0,7,10,12],gra:[0,0,7,12,14]},b2={ind:[0,0,5,10,12],med:[0,0,7,10,12],gra:[0,0,7,12,14]},ad={ind:[6,5,6,4,1.5,10,12],med:[6,5,6,4,1.5,10,12],gra:[6,6,8,4,1.5,12,15]};
+  const fl=(tab,t)=>Object.fromEntries(F.map(f=>[key(f[0]),tab[t][f[2]]]));
+  const sz={};
+  ['ind','med','gra'].forEach(t=>{sz[t]={f:TAM[t].f,one:{fl:fl(um,t),b:L(BN,b1[t]),a:L(AN,ad[t]),max:1,amax:5,base:0},two:{fl:fl(meia,t),b:L(BN,b2[t]),a:L(AN,ad[t]),max:2,amax:5,base:0}};});
+  const trem={n:'Pizza Trem',f:32,fl:Object.fromEntries(F.filter(f=>f[0]!=='Lombo').map(f=>[key(f[0]),0])),b:L(BN,[0,0,10,15,20]),a:L(AN,[6,10,14,6,1.5,15,18]),max:4,amax:5,base:130};
+  const S=(id,n,d,p)=>{const x=ITEM[id]||[];return {id:String(id),n:x[1]||n,d:x[2]||d,p,img:x[0]}};
+  const cz='Muçarela, tomate, cebola, requeijão cremoso e parmesão.';
+  return {flv,sz,trem,
+    calz:[S(329609,'Calzone de Frango Grande','Frango desfiado. '+cz,26),S(6854611,'Calzone de Frango Pequeno','Frango desfiado. '+cz,13),S(329610,'Calzone de Presunto Grande','Presunto. '+cz,24),S(6854612,'Calzone de Presunto Pequeno','Presunto. '+cz,12)],
+    beb:[S(329615,'',0,6),S(7242174,'',0,6),S(2759362,'',0,6),S(329618,'',0,6),S(1241339,'',0,11),S(1241338,'',0,11)],
+    loja:null,vivo:false};
+}
 
-const plus=v=>v?'+ '+R(v):'Grátis';
-document.getElementById('bord').innerHTML=[
- ['Sem borda',[0,0,0,0]],['Requeijão cremoso',[0,0,0,0]],['Cheddar',[7,7,7,10]],['Requeijão original',[10,10,12,15]],['Cheddar original',[12,12,14,20]]
-].map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td class="n">${plus(v)}</td>`).join('')}</tr>`).join('');
-document.getElementById('add').innerHTML=[
- ['Bacon',[6,6,6]],['Requeijão cremoso',[5,6,10]],['Cheddar cremoso',[6,8,14]],['Ovo',[4,4,6]],['Molho caseiro',[1.5,1.5,1.5]],['Requeijão original',[10,12,15]],['Cheddar original',[12,15,18]]
-].map(r=>`<tr><td>${r[0]}</td>${r[1].map(v=>`<td class="n">${R(v)}</td>`).join('')}</tr>`).join('');
+/* ===================== Cálculo de preço ===================== */
+let M=copia();
+const parteDe=sel=>sel.t==='trem'?M.trem:(M.sz[sel.t]&&M.sz[sel.t][sel.n===2?'two':'one']);
+const achar=(lst,k)=>lst.find(o=>o.k===k);
+function precoPizza(sel){ // devolve null se algo escolhido não existe mais no cardápio
+  const p=parteDe(sel); if(!p) return null;
+  let v=p.base;
+  for(const k of sel.fl){ if(!(k in p.fl)) return null; v+=p.fl[k]; }
+  const b=achar(p.b,sel.b); if(!b) return null; v+=b.p;
+  for(const k of sel.a){ const a=achar(p.a,k); if(!a) return null; v+=a.p; }
+  return v;
+}
+const nomeSabor=k=>{const f=M.flv.find(x=>x.k===k);return f?f.n:k};
+function descPizza(sel){
+  const p=parteDe(sel)||{b:[],a:[]};
+  const titulo=sel.t==='trem'?'Pizza Trem':'Pizza '+TAM[sel.t].n+(sel.n===2?' (meio a meio)':'');
+  const sab=sel.t==='trem'?'Sabores: '+lista(sel.fl.map(nomeSabor)):sel.n===2?'½ '+nomeSabor(sel.fl[0])+' + ½ '+nomeSabor(sel.fl[1]):nomeSabor(sel.fl[0]);
+  const b=achar(p.b,sel.b), linhas=[sab,'Borda: '+(b?b.n:'—')];
+  if(sel.a.length){const c={};sel.a.forEach(k=>c[k]=(c[k]||0)+1);linhas.push('Adicionais: '+lista(Object.keys(c).map(k=>{const a=achar(p.a,k);return (c[k]>1?c[k]+'x ':'')+(a?a.n:k)})));}
+  if(sel.obs) linhas.push('Obs.: '+sel.obs);
+  return {titulo,linhas};
+}
+const simplesPor=id=>M.calz.concat(M.beb).find(i=>i.id===id);
 
-const cz='Muçarela, tomate, cebola, requeijão cremoso e parmesão';
-document.getElementById('calz').innerHTML=[
- ['img/cardapio/calzone-frango.webp','Calzone de Frango Grande','Frango desfiado. '+cz,26],
- ['img/cardapio/calzone-frango.webp','Calzone de Frango Pequeno','Frango desfiado. '+cz,13],
- ['img/cardapio/calzone-presunto.webp','Calzone de Presunto Grande','Presunto. '+cz,24],
- ['img/cardapio/calzone-presunto.webp','Calzone de Presunto Pequeno','Presunto. '+cz,12]
-].map(c=>card(c[0],c[1],c[2],c[3])).join('');
-document.getElementById('beb').innerHTML=[
- ['img/cardapio/coca-cola-lata.webp','Coca-Cola lata','350 ml',6],['img/cardapio/coca-cola-zero-lata.webp','Coca-Cola Zero lata','350 ml',6],['img/cardapio/fanta-uva-lata.webp','Fanta Uva lata','350 ml',6],['img/cardapio/guarana-lata.webp','Guaraná Antarctica lata','350 ml',6],['img/cardapio/coca-cola-1l.webp','Coca-Cola 1 litro','Garrafa',11],['img/cardapio/guarana-1l.webp','Guaraná Antarctica 1 litro','Garrafa',11]
-].map(c=>card(c[0],c[1],c[2],c[3])).join('');
+/* ===================== Sacola (guardada neste aparelho) ===================== */
+let cart=store.get('rei_sacola_v1',[]);
+if(!Array.isArray(cart)) cart=[];
+const salvar=()=>store.set('rei_sacola_v1',cart);
+function linhaPreco(l){ if(l.t==='pizza') return precoPizza(l.sel); const i=simplesPor(l.id); return i?i.p:null; }
+function totais(){ let n=0,v=0; cart.forEach(l=>{const p=linhaPreco(l); if(p!=null){n+=l.q;v+=p*l.q;}}); return {n,v}; }
+function qtdItem(id){ const l=cart.find(x=>x.t==='item'&&x.id===id); return l?l.q:0; }
+function mudarItem(id,d){
+  let l=cart.find(x=>x.t==='item'&&x.id===id);
+  if(!l){ if(d<=0) return; l={t:'item',id,q:0}; cart.push(l); }
+  l.q=Math.max(0,Math.min(50,l.q+d));
+  if(!l.q) cart=cart.filter(x=>x!==l);
+  if(d>0){ const i=simplesPor(id); toast('Adicionado à sacola'); track('add_to_cart',{currency:'BRL',value:i?i.p:0,item_name:i?i.n:id}); }
+  salvar(); atualizar();
+}
+function addPizza(sel,q){
+  const sig=JSON.stringify(sel), l=cart.find(x=>x.t==='pizza'&&JSON.stringify(x.sel)===sig);
+  if(l) l.q=Math.min(50,l.q+q); else cart.push({t:'pizza',sel,q});
+  salvar(); atualizar(); toast('Pizza adicionada à sacola');
+  track('add_to_cart',{currency:'BRL',value:(precoPizza(sel)||0)*q,item_name:descPizza(sel).titulo});
+}
+let tmo;
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(tmo); tmo=setTimeout(()=>el.classList.remove('show'),1800); }
+
+/* ===================== Renderização do cardápio ===================== */
+const stepper=(id,q)=>q?`<div class="step"><button type="button" data-item="${id}" data-d="-1" aria-label="Diminuir">−</button><output>${q}</output><button type="button" data-item="${id}" data-d="1" aria-label="Aumentar">+</button></div>`:`<button class="add" type="button" data-item="${id}" data-d="1">Adicionar</button>`;
+const card=(img,t,d,preco,pre,dark,acao)=>`<article class="card"><div class="ph${dark?' dark':''}"><img src="${esc(img||'img/icon-192.png')}" alt="${esc(t)}" loading="lazy" decoding="async"></div><div class="tx"><h3>${esc(t)}</h3>${d?`<p>${esc(d)}</p>`:''}<div class="price">${pre?`<small>${pre}</small>`:''}${R(preco)}</div><div class="act">${acao||''}</div></div></article>`;
+const minUm=t=>Math.min(...Object.values(M.sz[t].one.fl));
+
+function renderTamanhos(){
+  $('#sizes').innerHTML=['ind','med','gra'].map(t=>card(TAM[t].img,TAM[t].n,(M.sz[t].f||TAM[t].f)+' fatias · 1 ou 2 sabores',minUm(t),'a partir de',1,`<button class="add" type="button" data-montar="${t}">Montar pizza</button>`)).join('');
+  const total=new Set(M.flv.map(f=>f.k)).size;
+  $('#ch-sab').textContent=total+' sabores';
+  $('#hero-min').textContent='R$ '+String(minUm('ind')).replace('.',',');
+}
+let half=false;
+function grupos(){
+  const g=M.sz.gra.one.fl, faixas=[...new Set(M.flv.map(f=>g[f.k]).filter(v=>v!=null))].sort((a,b)=>a-b);
+  const nomes=['Tradicionais','Especiais','Premium'];
+  return faixas.map((v,i)=>({nome:nomes[i]||'Outros sabores',lista:M.flv.filter(f=>g[f.k]===v).sort((a,b)=>a.doce-b.doce)}))
+    .concat([{nome:'Outros sabores',lista:M.flv.filter(f=>g[f.k]==null)}]).filter(x=>x.lista.length);
+}
+function desenharSabores(){
+  const f=norm($('#q').value.trim()); let n=0;
+  const col=half?'two':'one';
+  $('#flav').innerHTML=grupos().map(gr=>{
+    const rows=gr.lista.filter(x=>!f||norm(x.n+' '+x.d).includes(f)); n+=rows.length;
+    if(!rows.length) return '';
+    return `<tr class="grp"><td colspan="4">${esc(gr.nome)}</td></tr>`+rows.map(x=>`<tr><td><b>${esc(x.n)}${x.doce?'<i class="tag">doce</i>':''}</b><span>${esc(x.d)}</span><br><button class="pedir" type="button" data-sabor="${x.k}" aria-label="Pedir pizza de ${esc(x.n)}">+ Pedir</button></td>${['ind','med','gra'].map(t=>{const v=M.sz[t][col].fl[x.k];return `<td class="n">${v!=null?R(v):'—'}</td>`}).join('')}</tr>`).join('');
+  }).join('');
+  $('#empty').style.display=n?'none':'block';
+  let ex='';
+  const gs=grupos();
+  if(half&&gs.length>1){const a=gs[0].lista[0],b=gs[1].lista.find(x=>!x.doce)||gs[1].lista[0],fl=M.sz.gra.two.fl;ex=` Exemplo: ${a.n} + ${b.n} grande = ${R(fl[a.k])} + ${R(fl[b.k])} = ${R(fl[a.k]+fl[b.k])}.`;}
+  $('#hint').textContent=half?'Preço de cada metade. Na pizza de 2 sabores, some as duas metades.'+ex:'Preço da pizza com 1 sabor.';
+}
+function tabelaExtras(tipo){
+  const cols=[M.sz.ind.one,M.sz.med.one,M.sz.gra.one,M.trem];
+  const linhas=[];
+  cols.forEach(c=>c&&c[tipo].forEach(o=>{if(!linhas.find(l=>l.k===o.k))linhas.push({k:o.k,n:o.n});}));
+  const fmt=v=>v==null?'—':(tipo==='b'&&!v?'Grátis':'+ '+R(v));
+  const html=linhas.map(l=>`<tr><td>${esc(l.n)}</td>${cols.map(c=>{const o=c&&achar(c[tipo],l.k);return `<td class="n">${fmt(o?o.p:null)}</td>`}).join('')}</tr>`).join('');
+  const notas=[];
+  ['ind','med','gra'].forEach(t=>M.sz[t].two[tipo].forEach(o=>{const u=achar(M.sz[t].one[tipo],o.k);if(u&&u.p!==o.p)notas.push(`Na pizza ${TAM[t].n.toLowerCase()} de 2 sabores, ${tipo==='b'?'a borda':'o adicional'} ${o.n.toLowerCase()} sai por ${fmt(o.p)}.`);}));
+  return {html,nota:notas.join(' ')};
+}
+function renderExtras(){
+  const b=tabelaExtras('b'),a=tabelaExtras('a');
+  $('#bord').innerHTML=b.html;$('#bord-note').textContent=b.nota;
+  $('#add').innerHTML=a.html;$('#add-note').textContent=a.nota;
+}
+function renderTrem(){
+  const s=$('#gigante');
+  if(!M.trem){s.hidden=true;return;}
+  s.hidden=false;$('#trem-p').textContent=R(M.trem.base);$('#trem-max').textContent=M.trem.max;
+}
+function renderSimples(){
+  $('#calz').innerHTML=M.calz.map(i=>card(i.img,i.n,i.d,i.p,'',0,stepper(i.id,qtdItem(i.id)))).join('');
+  $('#beb').innerHTML=M.beb.map(i=>card(i.img,i.n,i.d,i.p,'',0,stepper(i.id,qtdItem(i.id)))).join('');
+}
+function renderFonte(erro){
+  const agora=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  $('#fonte').textContent=M.vivo?`Preços atualizados automaticamente do cardápio online às ${agora}.`:erro?`Não foi possível consultar o cardápio online agora. Mostrando preços de ${DATA_COPIA}, sujeitos a confirmação.`:'Carregando preços atualizados…';
+  $('#foot-fonte').textContent=M.vivo?'Preços atualizados automaticamente do cardápio online, sujeitos a alteração.':`Preços conforme o cardápio online em ${DATA_COPIA}, sujeitos a alteração.`;
+}
+function renderLoja(){
+  const L=M.loja, chip=$('#ch-loja');
+  if(!L){chip.hidden=true;return;}
+  if(L.minimum_order!=null) $('#ch-min').textContent='Pedido mínimo '+R(+L.minimum_order);
+  if(L.min_delivery_time&&L.max_delivery_time) $('#ch-prazo').textContent=`Entrega em ${L.min_delivery_time} a ${L.max_delivery_time} min`;
+  chip.hidden=false;
+  if(L.opened){chip.textContent='Aberto agora';chip.className='aberto';}
+  else{let t='Fechado agora';if(L.time){const d=new Date(L.time);if(!isNaN(d)&&d>new Date())t+=' · abre às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});}chip.textContent=t;chip.className='fechado';}
+  $('#c-ret').hidden=L.user_withdraw===0;
+}
+function renderTudo(erro){ renderTamanhos(); desenharSabores(); renderExtras(); renderTrem(); renderSimples(); renderFonte(erro); renderLoja(); atualizar(); if($('#mont').open) montRender(true); }
+
+/* ===================== Montar pizza ===================== */
+let S=null; // escolha em andamento
+function novaEscolha(t,sabor){
+  const tt=t||'gra', p0=tt==='trem'?M.trem:M.sz[tt].one;
+  const semBorda=(p0.b.find(o=>!o.p)||p0.b[0]||{}).k;
+  return {t:tt,n:1,fl:sabor?[sabor]:[],b:semBorda,a:[],obs:'',q:1};
+}
+function maxSabores(){ return S.t==='trem'?M.trem.max:S.n; }
+function montRender(manter){
+  const p=parteDe(S);
+  // tamanho
+  const tams=['ind','med','gra'].concat(M.trem?['trem']:[]);
+  $('#m-size').innerHTML=tams.map(t=>{const nome=t==='trem'?'Pizza Trem':TAM[t].n;const det=t==='trem'?M.trem.f+' pedaços':(M.sz[t].f||TAM[t].f)+' fatias';return `<label><input type="radio" name="m-t" value="${t}" ${S.t===t?'checked':''}>${nome}<small>${det}</small></label>`}).join('');
+  // quantidade de sabores
+  $('#m-nwrap').hidden=S.t==='trem';
+  $('#m-n').innerHTML=[1,2].map(n=>`<label><input type="radio" name="m-n" value="${n}" ${S.n===n?'checked':''}>${n===1?'1 sabor':'2 sabores'}<small>${n===1?'pizza inteira':'meio a meio'}</small></label>`).join('');
+  // sabores
+  const mx=maxSabores();
+  S.fl=S.fl.filter(k=>k in p.fl).slice(0,mx);
+  $('#m-fl-l').textContent=S.t==='trem'?`Sabores (1 a ${mx})`:mx===2?'Escolha 2 sabores':'Sabor';
+  const tipo=mx===1?'radio':'checkbox';
+  $('#m-fl').innerHTML=grupos().map(gr=>{
+    const it=gr.lista.filter(f=>f.k in p.fl); if(!it.length) return '';
+    return `<h4>${esc(gr.nome)}</h4>`+it.map(f=>{const v=p.fl[f.k];const val=S.t==='trem'?'':S.n===2?'½ '+R(v):R(v);return `<label class="opt"><input type="${tipo}" name="m-fl" value="${f.k}" ${S.fl.includes(f.k)?'checked':''}><span class="t"><b>${esc(f.n)}${f.doce?'<i class="tag">doce</i>':''}</b><span>${esc(f.d)}</span></span><span class="v">${val}</span></label>`}).join('');
+  }).join('');
+  // bordas
+  if(!achar(p.b,S.b)) S.b=(p.b.find(o=>!o.p)||p.b[0]||{}).k;
+  $('#m-b').innerHTML=p.b.map(o=>`<label class="opt"><input type="radio" name="m-b" value="${o.k}" ${S.b===o.k?'checked':''}><span class="t"><b>${esc(o.n)}</b></span><span class="v">${o.p?'+ '+R(o.p):'Grátis'}</span></label>`).join('');
+  // adicionais
+  S.a=S.a.filter(k=>achar(p.a,k)).slice(0,p.amax||5);
+  $('#m-a').innerHTML=p.a.map(o=>`<div class="opt qa" data-ak="${o.k}"><span class="t"><b>${esc(o.n)}</b><span>${R(o.p)} cada</span></span><div class="step"><button type="button" data-a="${o.k}" data-d="-1" aria-label="Tirar ${esc(o.n)}">−</button><output aria-live="polite">0</output><button type="button" data-a="${o.k}" data-d="1" aria-label="Adicionar ${esc(o.n)}">+</button></div><span class="v"></span></div>`).join('');
+  if(!manter) $('#m-obs').value=S.obs;
+  montEstado();
+}
+function montEstado(){
+  const p=parteDe(S), mx=maxSabores();
+  document.querySelectorAll('#m-fl input[type=checkbox]').forEach(i=>i.disabled=!i.checked&&S.fl.length>=mx);
+  const amax=p.amax||5;
+  document.querySelectorAll('#m-a .qa').forEach(row=>{const k=row.dataset.ak,n=S.a.filter(x=>x===k).length,o=achar(p.a,k);
+    row.querySelector('output').textContent=n;row.classList.toggle('on',n>0);
+    row.querySelector('[data-d="-1"]').disabled=!n;row.querySelector('[data-d="1"]').disabled=S.a.length>=amax;
+    row.querySelector('.v').textContent=n?'+ '+R(o.p*n):'';});
+  $('#m-a-l').textContent=S.a.length?`(${S.a.length} de ${amax} escolhidos)`:`(opcional, até ${amax} no total)`;
+  $('#m-qty').textContent=S.q;
+  let msg='';
+  if(S.t==='trem'){ if(!S.fl.length) msg='Escolha pelo menos 1 sabor.'; }
+  else if(S.fl.length<mx) msg=mx===2?(S.fl.length?'Escolha mais 1 sabor.':'Escolha os 2 sabores.'):'Escolha o sabor.';
+  const v=precoPizza({t:S.t,n:S.n,fl:S.fl,b:S.b,a:S.a});
+  const ok=!msg&&v!=null;
+  $('#m-ok').textContent=ok?`Adicionar · ${R(v*S.q)}`:'Adicionar';
+  $('#m-ok').disabled=!ok;
+  $('#m-msg').textContent=msg;
+}
+function abrir(dlg){ document.documentElement.classList.add('lock'); dlg.showModal(); }
+function fechar(dlg){ dlg.close(); }
+['mont','sac'].forEach(id=>{const d=$('#'+id);d.addEventListener('close',()=>{if(!$('#mont').open&&!$('#sac').open)document.documentElement.classList.remove('lock');});d.addEventListener('click',e=>{if(e.target===d)fechar(d);if(e.target.closest('[data-close]'))fechar(d);});});
+function montar(t,sabor){ S=novaEscolha(t,sabor); montRender(); abrir($('#mont')); $('#mont .sh-b').scrollTop=0; track('montar_pizza',{tamanho:t||'',sabor:sabor||''}); }
+$('#mont-f').addEventListener('change',e=>{
+  const i=e.target;
+  if(i.name==='m-t'){ S.t=i.value; if(S.t==='trem') S.n=1; montRender(true); }
+  else if(i.name==='m-n'){ S.n=+i.value; montRender(true); }
+  else if(i.name==='m-fl'){ if(i.type==='radio') S.fl=[i.value]; else S.fl=i.checked?S.fl.concat(i.value).slice(0,maxSabores()):S.fl.filter(k=>k!==i.value); montEstado(); }
+  else if(i.name==='m-b'){ S.b=i.value; montEstado(); }
+});
+$('#m-a').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'); if(!b||b.disabled) return;
+  const k=b.dataset.a, amax=parteDe(S).amax||5;
+  if(+b.dataset.d>0){ if(S.a.length<amax) S.a.push(k); } else { const i=S.a.lastIndexOf(k); if(i>=0) S.a.splice(i,1); }
+  montEstado();
+});
+$('#m-obs').addEventListener('input',e=>{S.obs=e.target.value;});
+$('#m-menos').onclick=()=>{S.q=Math.max(1,S.q-1);montEstado();};
+$('#m-mais').onclick=()=>{S.q=Math.min(20,S.q+1);montEstado();};
+$('#mont-f').addEventListener('submit',e=>{
+  e.preventDefault(); montEstado(); if($('#m-ok').disabled) return;
+  const sel={t:S.t,n:S.t==='trem'?S.fl.length:S.n,fl:S.fl.slice(),b:S.b,a:S.a.slice().sort(),obs:S.obs.trim()};
+  if(S.t==='trem') sel.n=1; // na Trem o preço não depende da quantidade de sabores
+  addPizza(sel,S.q); fechar($('#mont'));
+});
+
+/* ===================== Sacola: tela de finalização ===================== */
+const cli=store.get('rei_cliente_v1',{});
+['nome','end','ref'].forEach(k=>{if(cli[k])$('#c-'+k).value=cli[k];});
+if(cli.tipo){const r=document.querySelector(`input[name=tipo][value="${cli.tipo}"]`);if(r)r.checked=true;}
+if(cli.pag){const r=document.querySelector(`input[name=pag][value="${cli.pag}"]`);if(r)r.checked=true;}
+function formExtras(){
+  const tipo=document.querySelector('input[name=tipo]:checked').value, pag=document.querySelector('input[name=pag]:checked').value;
+  $('#c-endw').hidden=tipo!=='entrega'; $('#c-trocow').hidden=pag!=='Dinheiro';
+}
+$('#c-tipo').addEventListener('change',formExtras); $('#c-pag').addEventListener('change',formExtras); formExtras();
+
+function renderSacola(){
+  const ul=$('#s-list');
+  if(!cart.length){ ul.innerHTML='<li class="vazio" style="border:0;background:none">Sua sacola está vazia.<br>Escolha uma pizza, calzone ou bebida para começar.<br><button class="btn sec" type="button" data-close>Continuar comprando</button></li>'; $('#s-cheia').hidden=true; $('#s-foot').hidden=true; return; }
+  $('#s-cheia').hidden=false; $('#s-foot').hidden=false;
+  ul.innerHTML=cart.map((l,i)=>{
+    const p=linhaPreco(l);
+    let tit,lin=[];
+    if(l.t==='pizza'){const d=descPizza(l.sel);tit=d.titulo;lin=d.linhas;}else{const it=simplesPor(l.id);tit=it?it.n:'Item';if(it&&it.d)lin=[it.d];}
+    const indisp=p==null;
+    return `<li><div class="top"><b>${esc(tit)}</b><strong>${indisp?'Indisponível':R(p*l.q)}</strong></div>${lin.map(x=>`<p>${esc(x)}</p>`).join('')}${indisp?'<p style="color:var(--red);font-weight:800">Este item mudou no cardápio. Remova e monte de novo.</p>':''}<div class="ctl"><div class="step"><button type="button" data-linha="${i}" data-d="-1" aria-label="Diminuir">−</button><output>${l.q}</output><button type="button" data-linha="${i}" data-d="1" aria-label="Aumentar">+</button></div><button class="rm" type="button" data-rm="${i}">Remover</button></div></li>`;
+  }).join('');
+  const t=totais(); $('#s-sub').textContent=R(t.v);
+  const L=M.loja; let aviso='';
+  if(L&&!L.opened){aviso='A loja está fechada agora. Você pode enviar o pedido e ele será respondido quando a loja abrir';const d=L.time&&new Date(L.time);aviso+=d&&!isNaN(d)&&d>new Date()?' (hoje às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})+').':'.';}
+  $('#s-loja').textContent=aviso;
+}
+function atualizar(){
+  const t=totais();
+  document.body.classList.toggle('hascart',t.n>0);
+  $('#cb-n').textContent=t.n; $('#cb-t').textContent=R(t.v);
+  $('#cartbar').setAttribute('aria-label',`Ver sacola: ${t.n} ${t.n===1?'item':'itens'}, ${R(t.v)}`);
+  // atualiza os contadores dos cards sem redesenhar a página
+  document.querySelectorAll('.card .act').forEach(a=>{const b=a.querySelector('[data-item]');if(b){const id=b.dataset.item;a.innerHTML=stepper(id,qtdItem(id));}});
+  if($('#sac').open) renderSacola();
+}
+$('#cartbar').onclick=()=>{ $('#s-msg').textContent=''; renderSacola(); abrir($('#sac')); track('ver_sacola',{currency:'BRL',value:totais().v}); };
+$('#sac').addEventListener('click',e=>{
+  const b=e.target.closest('[data-linha],[data-rm]'); if(!b) return;
+  if(b.dataset.rm!=null){ cart.splice(+b.dataset.rm,1); }
+  else { const l=cart[+b.dataset.linha]; if(l){ l.q=Math.max(0,Math.min(50,l.q+(+b.dataset.d))); if(!l.q) cart.splice(+b.dataset.linha,1); } }
+  salvar(); atualizar(); renderSacola();
+});
+$('#s-limpa').onclick=()=>{ if(confirmarLimpar()){ cart=[]; salvar(); atualizar(); renderSacola(); } };
+let limparArmado=false,limparT;
+function confirmarLimpar(){ // segundo toque confirma, sem caixa de diálogo do navegador
+  if(limparArmado){limparArmado=false;$('#s-limpa').textContent='Esvaziar sacola';return true;}
+  limparArmado=true;$('#s-limpa').textContent='Toque de novo para esvaziar';clearTimeout(limparT);limparT=setTimeout(()=>{limparArmado=false;$('#s-limpa').textContent='Esvaziar sacola';},3000);return false;
+}
+
+function mensagem(){
+  const tipo=document.querySelector('input[name=tipo]:checked').value, pag=document.querySelector('input[name=pag]:checked').value;
+  const v=id=>$('#'+id).value.trim();
+  const L=['*Pedido pelo site - Rei da Pizza*',''];
+  cart.forEach(l=>{
+    const p=linhaPreco(l); if(p==null) return;
+    if(l.t==='pizza'){const d=descPizza(l.sel);L.push(`*${l.q}x ${d.titulo}* - ${R(p*l.q)}`);d.linhas.forEach(x=>L.push('   '+x));}
+    else{const it=simplesPor(l.id);L.push(`*${l.q}x ${it.n}* - ${R(p*l.q)}`);}
+  });
+  const t=totais();
+  L.push('',`*Subtotal: ${R(t.v)}*`);
+  if(tipo==='entrega') L.push('Taxa de entrega: a confirmar');
+  L.push('',`*Nome:* ${v('c-nome')}`);
+  if(tipo==='entrega'){L.push(`*Entrega:* ${v('c-end')}`);if(v('c-ref'))L.push(`*Referência:* ${v('c-ref')}`);}
+  else L.push('*Retirada no local*');
+  let pg=`*Pagamento:* ${pag}`; if(pag==='Dinheiro'&&v('c-troco')) pg+=` (troco para R$ ${v('c-troco').replace(/^r\$\s*/i,'')})`; L.push(pg);
+  if(v('c-obs')) L.push(`*Observações:* ${v('c-obs')}`);
+  L.push('','_Valores sujeitos a confirmação._');
+  return L.join('\n');
+}
+$('#sac-f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const msg=$('#s-msg'), t=totais(), tipo=document.querySelector('input[name=tipo]:checked').value;
+  const min=M.loja&&M.loja.minimum_order!=null?+M.loja.minimum_order:10;
+  if(!t.n){msg.textContent='Sua sacola está vazia.';return;}
+  if(cart.some(l=>linhaPreco(l)==null)){msg.textContent='Remova os itens indisponíveis antes de enviar.';return;}
+  if(t.v<min){msg.textContent=`O pedido mínimo é de ${R(min)}.`;return;}
+  if(!$('#c-nome').value.trim()){msg.textContent='Informe o seu nome.';$('#c-nome').focus();return;}
+  if(tipo==='entrega'&&!$('#c-end').value.trim()){msg.textContent='Informe o endereço de entrega.';$('#c-end').focus();return;}
+  msg.textContent='';
+  store.set('rei_cliente_v1',{nome:$('#c-nome').value.trim(),end:$('#c-end').value.trim(),ref:$('#c-ref').value.trim(),tipo,pag:document.querySelector('input[name=pag]:checked').value});
+  const url='https://wa.me/'+WHATS+'?text='+encodeURIComponent(mensagem());
+  // mesma medição dos outros botões de pedido, com o valor da sacola
+  window.dataLayer.push({event:'clique_pedido',canal:'whatsapp',local:'cardapio-sacola',value:t.v});
+  if(window.REI_MEDICAO.ga4){gtag('event','clique_whatsapp',{local:'cardapio-sacola',texto:'Enviar pedido pelo WhatsApp',value:t.v,currency:'BRL',transport_type:'beacon'});gtag('event','begin_checkout',{value:t.v,currency:'BRL',transport_type:'beacon'});}
+  if(window.clarity){clarity('event','clique_whatsapp');clarity('event','clique_whatsapp_cardapio-sacola');}
+  const w=window.open(url,'_blank','noopener');
+  if(!w) location.href=url;
+  msg.style.color='var(--wa)';msg.textContent='Abrimos o WhatsApp com o seu pedido. Toque em enviar por lá para concluir.';
+  setTimeout(()=>{msg.style.color='';},8000);
+});
+
+/* ===================== Eventos da página ===================== */
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-montar]'); if(m){ montar(m.dataset.montar); return; }
+  const s=e.target.closest('[data-sabor]'); if(s){ montar('gra',s.dataset.sabor); return; }
+  const it=e.target.closest('.card [data-item]'); if(it){ mudarItem(it.dataset.item,+it.dataset.d); }
+});
+const b1=$('#b1'),b2=$('#b2');
+const setHalf=h=>{half=h;b1.setAttribute('aria-pressed',!h);b2.setAttribute('aria-pressed',h);desenharSabores();};
+b1.onclick=()=>setHalf(false); b2.onclick=()=>setHalf(true); $('#q').oninput=desenharSabores;
 
 const links=[...document.querySelectorAll('#nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)io.observe(s)});
-}
+
+/* ===================== Carregamento ===================== */
+renderTudo(false); // mostra a cópia de segurança na hora, sem tela em branco
+function buscar(url,ms){ const c=new AbortController(),t=setTimeout(()=>c.abort(),ms); return fetch(url,{signal:c.signal,cache:'no-store'}).then(r=>{clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}); }
+Promise.all([buscar(YOOGA+'/menu?type_query=null',8000),buscar(YOOGA,8000).catch(()=>null)])
+  .then(([menu,loja])=>{ M=lerAPI(menu,loja); renderTudo(false); })
+  .catch(err=>{ console.warn('Cardápio online indisponível, usando cópia de segurança:',err); M=copia(); renderTudo(true); });
+})();
 </script>
 <a class="float" id="float" href="https://wa.me/5598991325244?text=Ol%C3%A1%2C%20Rei%20da%20Pizza!%20Vi%20o%20card%C3%A1pio%20no%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir no WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.6-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.3 9.8 10.1 5.1 16 5.1s10.6 4.7 10.6 10.6S21.9 26.1 16 26.1z"/></svg><span>Pedir no WhatsApp</span>
@@ -318,7 +816,7 @@ document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]'); if(!a) return;
   var h=a.href, canal=/wa\.me|whatsapp/.test(h)?'whatsapp':/yooga/.test(h)?'yooga':null;
   if(!canal) return;
-  var sec=a.closest('section[id],header,footer');
+  var sec=a.closest('section[id],header,footer,dialog');
   var local='cardapio-'+(a.id==='float'?'botao-flutuante':sec?(sec.id||sec.tagName.toLowerCase()):'outro');
   window.dataLayer.push({event:'clique_pedido',canal:canal,local:local});
   if(window.REI_MEDICAO.ga4) gtag('event','clique_'+canal,{local:local,texto:(a.textContent||'').trim().slice(0,40),transport_type:'beacon'});
